@@ -1,0 +1,475 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090a10">
+    <meta name="description" content="OLIMPO Hardware Store. Componentes, tecnología y potencia para tu próximo setup.">
+
+    <title>OLIMPO | Hardware Store</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+    <script src="{% static 'js/main.js' %}" defer></script>
+</head>
+
+<body>
+
+    <!-- PANTALLA DE INTRODUCCIÓN -->
+    <div class="splash-screen" id="splash">
+        <div class="splash-content">
+            <div class="brand-symbol splash-symbol">O</div>
+            <h1>OLIMPO</h1>
+            <p>HARDWARE <span>&</span> TECHNOLOGY</p>
+            <div class="splash-loader"></div>
+        </div>
+    </div>
+
+    <!-- BARRA INFORMATIVA -->
+    <div class="announcement">
+        <span class="announcement-dot"></span>
+        TECNOLOGÍA PARA QUIENES BUSCAN MÁS.
+        <span class="announcement-extra">OLIMPO HARDWARE STORE</span>
+    </div>
+
+    <!-- NAVEGACIÓN PRINCIPAL -->
+    <header class="main-header">
+
+        <a href="{% url 'core:home' %}" class="brand">
+            <div class="brand-symbol">O</div>
+            <div class="brand-text">
+                <strong>OLIMPO</strong>
+                <span>HARDWARE STORE</span>
+            </div>
+        </a>
+
+        <nav class="main-nav" id="mainNav">
+            <a href="#inicio" class="active">Inicio</a>
+            <a href="#categorias">Categorías</a>
+            <a href="#ofertas">Ofertas</a>
+            <a href="#novedades">Novedades</a>
+        </nav>
+
+        <div class="header-actions">
+
+            <button class="icon-button" id="searchButton" aria-label="Buscar">
+                <i data-lucide="search"></i>
+            </button>
+
+            <!-- ACCESO CON POPOVER -->
+            <div class="access-container">
+
+                <button
+                    class="access-button"
+                    id="accessButton"
+                    aria-expanded="false"
+                    aria-controls="accessMenu"
+                >
+                    <i data-lucide="user-round"></i>
+                    <span>Acceder</span>
+                    <i data-lucide="chevron-down" class="chevron"></i>
+                </button>
+
+                <div class="access-menu" id="accessMenu">
+
+                    <span class="menu-eyebrow">TU EXPERIENCIA OLIMPO</span>
+
+                    <a href="#" class="access-option" data-message="El registro y acceso de clientes estará disponible en la siguiente fase.">
+                        <span class="option-icon">
+                            <i data-lucide="user-round"></i>
+                        </span>
+
+                        <span>
+                            <strong>Portal de clientes</strong>
+                            <small>Compras y cuenta personal</small>
+                        </span>
+
+                        <i data-lucide="arrow-up-right"></i>
+                    </a>
+
+                    <a href="/admin/" class="access-option">
+                        <span class="option-icon employee-icon">
+                            <i data-lucide="shield-check"></i>
+                        </span>
+
+                        <span>
+                            <strong>Administración</strong>
+                            <small>Acceso administrativo</small>
+                        </span>
+
+                        <i data-lucide="arrow-up-right"></i>
+                    </a>
+
+                </div>
+            </div>
+
+            <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Abrir navegación">
+                <i data-lucide="menu"></i>
+            </button>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO PRINCIPAL -->
+        <section class="hero" id="inicio">
+
+            <img
+                class="hero-image"
+                src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=2000&q=90"
+                alt="Componentes de hardware para computadores"
+                fetchpriority="high"
+            >
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span></span>
+                    EL SIGUIENTE NIVEL COMIENZA AQUÍ
+                </div>
+
+                <h1>
+                    BUILT FOR<br>
+                    <span>POWER.</span><br>
+                    MADE FOR YOU.
+                </h1>
+
+                <p>
+                    Componentes, rendimiento y tecnología.
+                    Todo lo que necesitas para construir un setup
+                    a la altura de tus ambiciones.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#categorias" class="primary-button">
+                        DESCUBRIR OLIMPO
+                        <i data-lucide="arrow-up-right"></i>
+                    </a>
+
+                    <a href="#ofertas" class="secondary-button">
+                        VER OFERTAS
+                    </a>
+
+                </div>
+
+                <div class="hero-caption">
+                    <span class="caption-line"></span>
+                    HARDWARE WITHOUT LIMITS
+                </div>
+
+            </div>
+
+            <div class="hero-index">
+                <strong>01</strong>
+                <span>/</span>
+                <span>03</span>
+            </div>
+
+            <div class="hero-glow"></div>
+
+        </section>
+
+        <!-- VENTAJAS -->
+        <section class="benefits">
+
+            <div class="benefit">
+                <i data-lucide="zap"></i>
+                <div>
+                    <strong>ALTO RENDIMIENTO</strong>
+                    <small>Componentes seleccionados</small>
+                </div>
+            </div>
+
+            <div class="benefit">
+                <i data-lucide="shield-check"></i>
+                <div>
+                    <strong>COMPRA SEGURA</strong>
+                    <small>Experiencia transparente</small>
+                </div>
+            </div>
+
+            <div class="benefit">
+                <i data-lucide="headphones"></i>
+                <div>
+                    <strong>ASESORÍA TECNOLÓGICA</strong>
+                    <small>Te ayudamos a elegir</small>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CATEGORÍAS -->
+        <section class="section categories-section" id="categorias">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">EXPLORA EL UNIVERSO OLIMPO</span>
+                    <h2>ENCUENTRA TU <span>POTENCIA.</span></h2>
+                </div>
+
+                <p>
+                    El hardware adecuado puede cambiarlo todo.
+                    Explora el universo de componentes.
+                </p>
+            </div>
+
+            <div class="category-grid">
+
+                <article class="category-card category-large">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=1000&q=85"
+                        alt="Tarjetas gráficas"
+                        loading="lazy"
+                    >
+
+                    <div class="category-shade"></div>
+
+                    <div class="category-content">
+                        <span>01 / GRÁFICOS</span>
+                        <h3>TARJETAS<br>GRÁFICAS</h3>
+                        <p>Potencia visual sin límites.</p>
+                        <a href="#" data-message="Inicia sesión como cliente para acceder al catálogo completo.">
+                            EXPLORAR <i data-lucide="arrow-up-right"></i>
+                        </a>
+                    </div>
+
+                </article>
+
+                <article class="category-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=850&q=85"
+                        alt="Procesadores"
+                        loading="lazy"
+                    >
+
+                    <div class="category-shade"></div>
+
+                    <div class="category-content">
+                        <span>02 / PROCESAMIENTO</span>
+                        <h3>PROCESADORES</h3>
+                        <p>El núcleo de tu próximo equipo.</p>
+                        <a href="#" data-message="Inicia sesión como cliente para acceder al catálogo completo.">
+                            EXPLORAR <i data-lucide="arrow-up-right"></i>
+                        </a>
+                    </div>
+
+                </article>
+
+                <article class="category-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=850&q=85"
+                        alt="Placas base y componentes"
+                        loading="lazy"
+                    >
+
+                    <div class="category-shade"></div>
+
+                    <div class="category-content">
+                        <span>03 / COMPONENTES</span>
+                        <h3>PLACAS BASE</h3>
+                        <p>La conexión de todo tu sistema.</p>
+                        <a href="#" data-message="Inicia sesión como cliente para acceder al catálogo completo.">
+                            EXPLORAR <i data-lucide="arrow-up-right"></i>
+                        </a>
+                    </div>
+
+                </article>
+
+                <article class="category-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=850&q=85"
+                        alt="Accesorios de computador"
+                        loading="lazy"
+                    >
+
+                    <div class="category-shade"></div>
+
+                    <div class="category-content">
+                        <span>04 / PERIFÉRICOS</span>
+                        <h3>GAMING GEAR</h3>
+                        <p>Tu espacio, tus reglas.</p>
+                        <a href="#" data-message="Inicia sesión como cliente para acceder al catálogo completo.">
+                            EXPLORAR <i data-lucide="arrow-up-right"></i>
+                        </a>
+                    </div>
+
+                </article>
+
+            </div>
+        </section>
+
+        <!-- OFERTAS -->
+        <section class="featured-section" id="ofertas">
+
+            <div class="section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker">SELECCIÓN OLIMPO</span>
+                        <h2>DESTACADOS <span>DE LA SEMANA.</span></h2>
+                    </div>
+
+                    <span class="preview-label">VISTA PREVIA</span>
+                </div>
+
+                <div class="product-grid">
+
+                    <article class="product-card">
+
+                        <div class="product-image">
+                            <span class="product-tag">HARDWARE</span>
+
+                            <img
+                                src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=700&q=85"
+                                alt="Hardware gráfico"
+                                loading="lazy"
+                            >
+
+                            <button class="favorite-button" aria-label="Añadir a favoritos" data-message="Inicia sesión para guardar tus productos favoritos.">
+                                <i data-lucide="heart"></i>
+                            </button>
+                        </div>
+
+                        <div class="product-info">
+                            <span>COMPONENTES / GRÁFICOS</span>
+                            <h3>Potencia gráfica de nueva generación</h3>
+                            <p>Descubre nuestra selección de componentes gráficos.</p>
+                        </div>
+
+                    </article>
+
+                    <article class="product-card">
+
+                        <div class="product-image">
+                            <span class="product-tag">PERFORMANCE</span>
+
+                            <img
+                                src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=700&q=85"
+                                alt="Procesadores de computador"
+                                loading="lazy"
+                            >
+
+                            <button class="favorite-button" aria-label="Añadir a favoritos" data-message="Inicia sesión para guardar tus productos favoritos.">
+                                <i data-lucide="heart"></i>
+                            </button>
+                        </div>
+
+                        <div class="product-info">
+                            <span>HARDWARE / PROCESADORES</span>
+                            <h3>Rendimiento para tus proyectos</h3>
+                            <p>Encuentra el procesador adecuado para ti.</p>
+                        </div>
+
+                    </article>
+
+                    <article class="product-card">
+
+                        <div class="product-image">
+                            <span class="product-tag">GAMING</span>
+
+                            <img
+                                src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=700&q=85"
+                                alt="Hardware y setup gaming"
+                                loading="lazy"
+                            >
+
+                            <button class="favorite-button" aria-label="Añadir a favoritos" data-message="Inicia sesión para guardar tus productos favoritos.">
+                                <i data-lucide="heart"></i>
+                            </button>
+                        </div>
+
+                        <div class="product-info">
+                            <span>HARDWARE / SETUP</span>
+                            <h3>Tu próximo setup comienza aquí</h3>
+                            <p>Equipa tu espacio con tecnología.</p>
+                        </div>
+
+                    </article>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- NOVEDADES -->
+        <section class="news-section section" id="novedades">
+
+            <div class="news-copy">
+                <span class="section-kicker">EL UNIVERSO TECNOLÓGICO</span>
+
+                <h2>
+                    LA TECNOLOGÍA<br>
+                    NO <span>SE DETIENE.</span>
+                </h2>
+
+                <p>
+                    Nuevos lanzamientos, tendencias y novedades
+                    del hardware. Mantente conectado con lo que viene.
+                </p>
+
+                <a href="#inicio" class="secondary-button">
+                    VOLVER AL INICIO
+                </a>
+            </div>
+
+            <div class="news-visual">
+
+                <div class="news-decoration"></div>
+
+                <span class="news-number">OL / 001</span>
+
+                <div class="news-text">
+                    <span>TECHNOLOGY · PERFORMANCE · FUTURE</span>
+                    <strong>
+                        THE NEXT<br>
+                        GENERATION<br>
+                        IS HERE.
+                    </strong>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+
+        <a href="#inicio" class="brand">
+            <div class="brand-symbol">O</div>
+            <div class="brand-text">
+                <strong>OLIMPO</strong>
+                <span>HARDWARE STORE</span>
+            </div>
+        </a>
+
+        <p>TECNOLOGÍA PARA QUIENES BUSCAN MÁS.</p>
+
+        <span>© 2026 OLIMPO. TODOS LOS DERECHOS RESERVADOS.</span>
+
+    </footer>
+
+    <!-- MENSAJES -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <i data-lucide="info"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+</body>
+</html>

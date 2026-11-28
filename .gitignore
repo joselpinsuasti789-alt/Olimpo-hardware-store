@@ -1,0 +1,23 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Django
+*.log
+db.sqlite3
+staticfiles/
+
+# Archivos privados
+.env
+.env.*
+!.env.example
+
+# Archivos multimedia
+media/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
