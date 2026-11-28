@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     # OLIMPO
     "apps.accounts.apps.AccountsConfig",
     "apps.core.apps.CoreConfig",
+    "apps.catalog.apps.CatalogConfig",
 ]
 
 MIDDLEWARE = [
@@ -135,3 +136,7 @@ AUTH_USER_MODEL = "accounts.User"
 STATICFILES_DIRS = [
     BASE_DIR / "static",
 ]
+
+
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"

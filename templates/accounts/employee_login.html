@@ -1,0 +1,41 @@
+
+{% extends "accounts/base_auth.html" %}
+
+{% block title %}Acceso de empleados | OLIMPO{% endblock %}
+
+{% block content %}
+
+<div class="auth-heading">
+    <span class="section-kicker">ACCESO RESTRINGIDO</span>
+    <h1>PORTAL DEL <span>EQUIPO.</span></h1>
+    <p>Ingresa con las credenciales autorizadas por la administración.</p>
+</div>
+
+<form method="post" class="auth-form">
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+        <div class="auth-error">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    {% for field in form %}
+        <div class="form-field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+
+            {% for error in field.errors %}
+                <small class="field-error">{{ error }}</small>
+            {% endfor %}
+        </div>
+    {% endfor %}
+
+    <button type="submit" class="auth-submit">
+        ACCEDER AL SISTEMA
+    </button>
+</form>
+
+<p class="auth-alternative">
+    <a href="{% url 'core:home' %}">Volver a la tienda</a>
+</p>
+
+{% endblock %}

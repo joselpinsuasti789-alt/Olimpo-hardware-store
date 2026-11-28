@@ -1,0 +1,55 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}OLIMPO | Acceso{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+
+<body class="auth-page">
+
+    <header class="auth-header">
+        <a href="{% url 'core:home' %}" class="brand">
+            <div class="brand-symbol">O</div>
+            <div class="brand-text">
+                <strong>OLIMPO</strong>
+                <span>HARDWARE STORE</span>
+            </div>
+        </a>
+
+        <a href="{% url 'core:home' %}" class="auth-back">
+            Volver a la tienda
+        </a>
+    </header>
+
+    <main class="auth-shell">
+
+        <section class="auth-card">
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="auth-notice">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            {% block content %}
+            {% endblock %}
+
+        </section>
+
+        <p class="auth-footer">
+            © 2026 OLIMPO HARDWARE STORE
+        </p>
+
+    </main>
+
+</body>
+</html>

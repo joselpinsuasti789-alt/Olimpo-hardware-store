@@ -1,0 +1,42 @@
+
+{% extends "accounts/base_auth.html" %}
+
+{% block title %}Portal del equipo | OLIMPO{% endblock %}
+
+{% block content %}
+
+<div class="auth-heading">
+    <span class="section-kicker">SISTEMA INTERNO OLIMPO</span>
+    <h1>PORTAL DEL <span>EQUIPO.</span></h1>
+    <p>Bienvenido, {{ request.user.first_name|default:request.user.username }}.</p>
+</div>
+
+<div class="portal-actions">
+    <div class="portal-item">
+        <strong>Tu cargo</strong>
+        <span>{{ request.user.get_employee_role_display }}</span>
+    </div>
+
+    <div class="portal-item">
+        <strong>Gestión administrativa</strong>
+        <span>Inventario, productos, pedidos y ventas se habilitarán en sus módulos correspondientes.</span>
+    </div>
+
+    <div class="portal-item">
+        <strong>Personal</strong>
+        <span>Acceso a las herramientas autorizadas para tu cargo.</span>
+    </div>
+</div>
+
+{% if request.user.is_superuser %}
+    <a href="/admin/" class="auth-admin-link">ABRIR ADMINISTRACIÓN DJANGO</a>
+{% endif %}
+
+<form method="post" action="{% url 'accounts:logout' %}">
+    {% csrf_token %}
+    <button type="submit" class="auth-submit logout-button">
+        CERRAR SESIÓN
+    </button>
+</form>
+
+{% endblock %}

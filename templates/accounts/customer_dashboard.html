@@ -1,0 +1,38 @@
+
+{% extends "accounts/base_auth.html" %}
+
+{% block title %}Mi cuenta | OLIMPO{% endblock %}
+
+{% block content %}
+
+<div class="auth-heading">
+    <span class="section-kicker">PORTAL DEL CLIENTE</span>
+    <h1>HOLA, <span>{{ request.user.first_name|default:request.user.username|upper }}.</span></h1>
+    <p>¡Bienvenido a tu espacio personal en OLIMPO!</p>
+</div>
+
+<div class="portal-actions">
+    <div class="portal-item">
+        <strong>Mi catálogo</strong>
+        <span>Próximamente podrás explorar todos nuestros productos.</span>
+    </div>
+
+    <div class="portal-item">
+        <strong>Mis pedidos</strong>
+        <span>Consulta aquí el historial de tus compras.</span>
+    </div>
+
+    <div class="portal-item">
+        <strong>Mi perfil</strong>
+        <span>Gestiona tus datos personales.</span>
+    </div>
+</div>
+
+<form method="post" action="{% url 'accounts:logout' %}">
+    {% csrf_token %}
+    <button type="submit" class="auth-submit logout-button">
+        CERRAR SESIÓN
+    </button>
+</form>
+
+{% endblock %}

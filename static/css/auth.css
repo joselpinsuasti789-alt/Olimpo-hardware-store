@@ -1,0 +1,223 @@
+
+.auth-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 15% 20%, #7047dc20, transparent 40%),
+        radial-gradient(ellipse at 85% 80%, #2869a520, transparent 35%),
+        #08090e;
+}
+
+.auth-header {
+    height: 85px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    background: #08090eeb;
+}
+
+.auth-back {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.auth-back:hover,
+.auth-alternative a {
+    color: var(--purple-light);
+}
+
+.auth-shell {
+    min-height: calc(100vh - 85px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 18px 20px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 38px;
+    background: #11131d;
+    border: 1px solid #9162ff30;
+    border-radius: 15px;
+    box-shadow: 0 25px 80px #0008;
+}
+
+.auth-heading {
+    margin-bottom: 28px;
+}
+
+.auth-heading h1 {
+    margin: 13px 0;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(37px, 8vw, 52px);
+    line-height: .98;
+}
+
+.auth-heading h1 span {
+    color: var(--purple-light);
+}
+
+.auth-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-field label {
+    color: #dedee9;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.form-field input,
+.form-field textarea {
+    width: 100%;
+    padding: 13px 14px;
+    color: white;
+    background: #090b12;
+    border: 1px solid #ffffff18;
+    border-radius: 7px;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px #9162ff18;
+}
+
+.form-field textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.auth-submit {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 8px;
+    color: white;
+    background: linear-gradient(110deg, #8255ef, #5737c2);
+    border: 1px solid #a58aff55;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    transition: .25s;
+}
+
+.auth-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px #8255ef45;
+}
+
+.auth-alternative {
+    margin-top: 25px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 11px;
+}
+
+.auth-alternative a {
+    margin-left: 5px;
+    font-weight: 700;
+}
+
+.auth-error,
+.auth-notice {
+    padding: 12px;
+    margin-bottom: 15px;
+    color: #ffb0b0;
+    background: #ff444414;
+    border: 1px solid #ff555533;
+    border-radius: 7px;
+    font-size: 11px;
+}
+
+.auth-notice {
+    color: #a6e9c1;
+    background: #22aa6620;
+    border-color: #22aa6640;
+}
+
+.field-error,
+.errorlist {
+    color: #ff8585;
+    font-size: 10px;
+    list-style: none;
+}
+
+.auth-footer {
+    margin-top: 25px;
+    color: #666a7c;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.portal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.portal-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 17px;
+    background: #090b12;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.portal-item strong {
+    font-size: 12px;
+}
+
+.portal-item span {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.auth-admin-link {
+    display: block;
+    margin: 20px 0;
+    color: var(--purple-light);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.logout-button {
+    background: #282033;
+    border-color: #9162ff55;
+}
+
+@media (max-width: 520px) {
+    .auth-header {
+        padding: 0 5%;
+    }
+
+    .auth-card {
+        padding: 27px 20px;
+    }
+}

@@ -63,7 +63,7 @@
                 <i data-lucide="search"></i>
             </button>
 
-            <!-- ACCESO CON POPOVER -->
+            <!-- MENÚ FLOTANTE DE ACCESO -->
             <div class="access-container">
 
                 <button
@@ -81,7 +81,11 @@
 
                     <span class="menu-eyebrow">TU EXPERIENCIA OLIMPO</span>
 
-                    <a href="#" class="access-option" data-message="El registro y acceso de clientes estará disponible en la siguiente fase.">
+                    <!-- ACCESO REAL DE CLIENTES -->
+                    <a
+                        href="{% url 'accounts:customer_login' %}"
+                        class="access-option"
+                    >
                         <span class="option-icon">
                             <i data-lucide="user-round"></i>
                         </span>
@@ -94,14 +98,18 @@
                         <i data-lucide="arrow-up-right"></i>
                     </a>
 
-                    <a href="/admin/" class="access-option">
+                    <!-- ACCESO REAL DE EMPLEADOS -->
+                    <a
+                        href="{% url 'accounts:employee_login' %}"
+                        class="access-option"
+                    >
                         <span class="option-icon employee-icon">
                             <i data-lucide="shield-check"></i>
                         </span>
 
                         <span>
-                            <strong>Administración</strong>
-                            <small>Acceso administrativo</small>
+                            <strong>Portal de empleados</strong>
+                            <small>Acceso interno de OLIMPO</small>
                         </span>
 
                         <i data-lucide="arrow-up-right"></i>
@@ -110,7 +118,11 @@
                 </div>
             </div>
 
-            <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Abrir navegación">
+            <button
+                class="mobile-menu-button"
+                id="mobileMenuButton"
+                aria-label="Abrir navegación"
+            >
                 <i data-lucide="menu"></i>
             </button>
 
@@ -240,8 +252,10 @@
                         <span>01 / GRÁFICOS</span>
                         <h3>TARJETAS<br>GRÁFICAS</h3>
                         <p>Potencia visual sin límites.</p>
+
                         <a href="#" data-message="Inicia sesión como cliente para acceder al catálogo completo.">
-                            EXPLORAR <i data-lucide="arrow-up-right"></i>
+                            EXPLORAR
+                            <i data-lucide="arrow-up-right"></i>
                         </a>
                     </div>
 
@@ -261,8 +275,10 @@
                         <span>02 / PROCESAMIENTO</span>
                         <h3>PROCESADORES</h3>
                         <p>El núcleo de tu próximo equipo.</p>
+
                         <a href="#" data-message="Inicia sesión como cliente para acceder al catálogo completo.">
-                            EXPLORAR <i data-lucide="arrow-up-right"></i>
+                            EXPLORAR
+                            <i data-lucide="arrow-up-right"></i>
                         </a>
                     </div>
 
@@ -282,8 +298,10 @@
                         <span>03 / COMPONENTES</span>
                         <h3>PLACAS BASE</h3>
                         <p>La conexión de todo tu sistema.</p>
+
                         <a href="#" data-message="Inicia sesión como cliente para acceder al catálogo completo.">
-                            EXPLORAR <i data-lucide="arrow-up-right"></i>
+                            EXPLORAR
+                            <i data-lucide="arrow-up-right"></i>
                         </a>
                     </div>
 
@@ -303,8 +321,10 @@
                         <span>04 / PERIFÉRICOS</span>
                         <h3>GAMING GEAR</h3>
                         <p>Tu espacio, tus reglas.</p>
+
                         <a href="#" data-message="Inicia sesión como cliente para acceder al catálogo completo.">
-                            EXPLORAR <i data-lucide="arrow-up-right"></i>
+                            EXPLORAR
+                            <i data-lucide="arrow-up-right"></i>
                         </a>
                     </div>
 
@@ -340,7 +360,11 @@
                                 loading="lazy"
                             >
 
-                            <button class="favorite-button" aria-label="Añadir a favoritos" data-message="Inicia sesión para guardar tus productos favoritos.">
+                            <button
+                                class="favorite-button"
+                                aria-label="Añadir a favoritos"
+                                data-message="Inicia sesión para guardar tus productos favoritos."
+                            >
                                 <i data-lucide="heart"></i>
                             </button>
                         </div>
@@ -364,7 +388,11 @@
                                 loading="lazy"
                             >
 
-                            <button class="favorite-button" aria-label="Añadir a favoritos" data-message="Inicia sesión para guardar tus productos favoritos.">
+                            <button
+                                class="favorite-button"
+                                aria-label="Añadir a favoritos"
+                                data-message="Inicia sesión para guardar tus productos favoritos."
+                            >
                                 <i data-lucide="heart"></i>
                             </button>
                         </div>
@@ -388,7 +416,11 @@
                                 loading="lazy"
                             >
 
-                            <button class="favorite-button" aria-label="Añadir a favoritos" data-message="Inicia sesión para guardar tus productos favoritos.">
+                            <button
+                                class="favorite-button"
+                                aria-label="Añadir a favoritos"
+                                data-message="Inicia sesión para guardar tus productos favoritos."
+                            >
                                 <i data-lucide="heart"></i>
                             </button>
                         </div>
@@ -410,6 +442,7 @@
         <section class="news-section section" id="novedades">
 
             <div class="news-copy">
+
                 <span class="section-kicker">EL UNIVERSO TECNOLÓGICO</span>
 
                 <h2>
@@ -425,6 +458,7 @@
                 <a href="#inicio" class="secondary-button">
                     VOLVER AL INICIO
                 </a>
+
             </div>
 
             <div class="news-visual">
@@ -448,11 +482,12 @@
 
     </main>
 
-    <!-- PIE DE PÁGINA -->
+    <!-- FOOTER -->
     <footer class="footer">
 
         <a href="#inicio" class="brand">
             <div class="brand-symbol">O</div>
+
             <div class="brand-text">
                 <strong>OLIMPO</strong>
                 <span>HARDWARE STORE</span>
@@ -465,7 +500,7 @@
 
     </footer>
 
-    <!-- MENSAJES -->
+    <!-- NOTIFICACIONES -->
     <div class="toast" id="toast" role="status" aria-live="polite">
         <i data-lucide="info"></i>
         <span id="toastMessage"></span>
