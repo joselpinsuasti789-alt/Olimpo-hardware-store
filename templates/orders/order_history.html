@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis pedidos | OLIMPO</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#0b0d16;color:#f4f5fb}
+a{color:#b8a6ff;text-decoration:none}
+header{padding:20px 6%;background:#111421;border-bottom:1px solid #252b40}
+.logo{font-size:26px;font-weight:900;letter-spacing:3px}.logo span{color:#9274ff}
+main{width:90%;max-width:1050px;margin:40px auto}
+h1{margin-bottom:10px}
+.muted{color:#a5a9ba}
+.orders{display:grid;gap:15px;margin-top:25px}
+.order{background:#141929;border:1px solid #252b40;border-radius:12px;padding:22px;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.status{display:inline-block;margin-top:10px;padding:6px 10px;border-radius:20px;background:#25203e;color:#c4b6ff;font-size:12px}
+.button{display:inline-block;padding:11px 15px;border-radius:7px;background:#7957ed;color:white;font-weight:bold}
+.empty{text-align:center;padding:50px;background:#141929;border-radius:12px;margin-top:25px}
+.empty p{margin:12px 0 22px}
+@media(max-width:650px){.order{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><a href="/" class="logo">OLIMPO<span>.</span></a></header>
+<main>
+<h1>Mis pedidos</h1>
+<p class="muted">Consulta el historial y el estado de tus compras.</p>
+
+{% if orders %}
+<div class="orders">
+{% for order in orders %}
+<article class="order">
+<div>
+<h3>{{ order.order_number }}</h3>
+<p class="muted" style="margin-top:8px">{{ order.created_at|date:"d/m/Y H:i" }}</p>
+<span class="status">{{ order.get_status_display }}</span>
+</div>
+<div>
+<strong>${{ order.total|floatformat:0 }} COP</strong>
+<p class="muted" style="margin:8px 0">Pago: {{ order.get_payment_status_display }}</p>
+<a class="button" href="{% url 'orders:order_detail' order.pk %}">VER PEDIDO</a>
+</div>
+</article>
+{% endfor %}
+</div>
+{% else %}
+<div class="empty">
+<h2>Aún no tienes pedidos</h2>
+<p class="muted">Cuando realices una compra, aparecerá aquí.</p>
+<a class="button" href="{% url 'catalog:product_list' %}">EXPLORAR CATÁLOGO</a>
+</div>
+{% endif %}
+</main>
+</body>
+</html>

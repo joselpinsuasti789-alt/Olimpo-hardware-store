@@ -5,34 +5,238 @@
 
 {% block content %}
 
+<style>
+    .portal-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin: 28px 0;
+    }
+
+    .portal-actions .portal-item {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        padding: 22px;
+        border: 1px solid #28283a;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #0c0d17, #11101e);
+        color: #f4f3fa;
+        text-decoration: none;
+        overflow: hidden;
+        transition:
+            transform 0.28s ease,
+            border-color 0.28s ease,
+            box-shadow 0.28s ease,
+            background 0.28s ease;
+        animation: portalAppear 0.65s ease both;
+    }
+
+    .portal-actions .portal-item:nth-child(1) {
+        animation-delay: 0.10s;
+    }
+
+    .portal-actions .portal-item:nth-child(2) {
+        animation-delay: 0.22s;
+    }
+
+    .portal-actions .portal-item:nth-child(3) {
+        animation-delay: 0.34s;
+    }
+
+    .portal-actions .portal-item::before {
+        content: "";
+        position: absolute;
+        top: -70%;
+        left: -45%;
+        width: 75%;
+        height: 220%;
+        background: linear-gradient(
+            110deg,
+            transparent,
+            rgba(145, 105, 255, 0.08),
+            transparent
+        );
+        transform: rotate(20deg);
+        opacity: 0;
+        transition: opacity 0.3s ease, left 0.5s ease;
+        pointer-events: none;
+    }
+
+    .portal-actions a.portal-item:hover {
+        transform: translateY(-5px) scale(1.025);
+        border-color: #9064ff;
+        background: linear-gradient(135deg, #151326, #181329);
+        box-shadow:
+            0 12px 30px rgba(93, 53, 190, 0.20),
+            0 0 15px rgba(145, 105, 255, 0.12);
+    }
+
+    .portal-actions a.portal-item:hover::before {
+        opacity: 1;
+        left: 90%;
+    }
+
+    .portal-actions a.portal-item:active {
+        transform: translateY(-1px) scale(1.005);
+    }
+
+    .portal-actions a.portal-item:focus-visible {
+        outline: 2px solid #aa8cff;
+        outline-offset: 4px;
+    }
+
+    .portal-item strong {
+        position: relative;
+        z-index: 1;
+        font-size: 17px;
+        transition: color 0.25s ease;
+    }
+
+    .portal-actions a.portal-item:hover strong {
+        color: #b99aff;
+    }
+
+    .portal-item span {
+        position: relative;
+        z-index: 1;
+        color: #a9a8ba;
+        font-size: 13px;
+        line-height: 1.65;
+    }
+
+    .portal-cta {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 8px;
+        color: #ad91ff !important;
+        font-size: 12px !important;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+    }
+
+    .portal-cta::after {
+        content: "→";
+        font-size: 22px;
+        transition: transform 0.25s ease;
+    }
+
+    .portal-actions a.portal-item:hover .portal-cta::after {
+        transform: translateX(7px);
+    }
+
+    @keyframes portalAppear {
+        from {
+            opacity: 0;
+            transform: translateY(18px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .portal-actions .portal-item {
+            animation: none;
+            transition: none;
+        }
+    }
+
+    @media (hover: none) {
+        .portal-actions a.portal-item:hover {
+            transform: none;
+        }
+    }
+</style>
+
 <div class="auth-heading">
+
     <span class="section-kicker">PORTAL DEL CLIENTE</span>
-    <h1>HOLA, <span>{{ request.user.first_name|default:request.user.username|upper }}.</span></h1>
+
+    <h1>
+        HOLA,
+        <span>{{ request.user.first_name|default:request.user.username|upper }}.</span>
+    </h1>
+
     <p>¡Bienvenido a tu espacio personal en OLIMPO!</p>
+
 </div>
 
 <div class="portal-actions">
-    <div class="portal-item">
+
+    <!-- CATÁLOGO -->
+    <a
+        href="{% url 'catalog:product_list' %}"
+        class="portal-item"
+    >
+
         <strong>Mi catálogo</strong>
-        <span>Próximamente podrás explorar todos nuestros productos.</span>
-    </div>
 
-    <div class="portal-item">
+        <span>
+            Explora nuestros componentes, consulta precios
+            y descubre todo nuestro hardware.
+        </span>
+
+        <span class="portal-cta">
+            EXPLORAR CATÁLOGO
+        </span>
+
+    </a>
+
+    <!-- PEDIDOS -->
+    <a
+        href="{% url 'orders:order_history' %}"
+        class="portal-item"
+    >
+
         <strong>Mis pedidos</strong>
-        <span>Consulta aquí el historial de tus compras.</span>
-    </div>
 
-    <div class="portal-item">
+        <span>
+            Consulta tus compras, revisa tus productos
+            y conoce el estado de tus pedidos.
+        </span>
+
+        <span class="portal-cta">
+            CONSULTAR MIS PEDIDOS
+        </span>
+
+    </a>
+
+    <!-- PERFIL -->
+    <a
+        href="{% url 'accounts:customer_profile' %}"
+        class="portal-item"
+    >
+
         <strong>Mi perfil</strong>
-        <span>Gestiona tus datos personales.</span>
-    </div>
+
+        <span>
+            Consulta y actualiza tus nombres, correo electrónico,
+            teléfono y dirección de entrega.
+        </span>
+
+        <span class="portal-cta">
+            ADMINISTRAR MI PERFIL
+        </span>
+
+    </a>
+
 </div>
 
 <form method="post" action="{% url 'accounts:logout' %}">
+
     {% csrf_token %}
+
     <button type="submit" class="auth-submit logout-button">
         CERRAR SESIÓN
     </button>
+
 </form>
 
 {% endblock %}

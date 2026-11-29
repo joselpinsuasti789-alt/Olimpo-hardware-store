@@ -1,0 +1,116 @@
+
+{% extends "catalog/management/base_management.html" %}
+
+{% block title %}{{ page_title }} | OLIMPO{% endblock %}
+
+{% block content %}
+
+<section class="management-heading">
+
+    <div>
+        <span class="management-eyebrow">ADMINISTRACIÓN / CATÁLOGO</span>
+        <h1>{{ page_title }}</h1>
+        <p>
+            Configura la organización de los productos de OLIMPO.
+        </p>
+    </div>
+
+    <a
+        href="{% url 'catalog:employee_category_list' %}"
+        class="management-secondary-button"
+    >
+        VOLVER A CATEGORÍAS
+    </a>
+
+</section>
+
+
+<section class="management-form-panel">
+
+    <form
+        method="post"
+        enctype="multipart/form-data"
+        class="management-form"
+    >
+
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="management-form-errors">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+
+        <div class="form-section-heading">
+
+            <h2>Información de la categoría</h2>
+
+            <p>
+                Deja la categoría principal vacía para crear una
+                categoría independiente.
+            </p>
+
+        </div>
+
+
+        <div class="management-form-grid">
+
+            {% for field in form %}
+
+                <div class="management-field {% if field.name == 'description' %}field-full{% endif %}">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+
+                        {% if field.field.required %}
+                            <span class="required-mark">*</span>
+                        {% endif %}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="field-help">
+                            {{ field.help_text }}
+                        </small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <small class="management-field-error">
+                            {{ error }}
+                        </small>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <p class="management-required-note">
+            * Los campos marcados son obligatorios.
+        </p>
+
+
+        <div class="management-form-actions">
+
+            <a
+                href="{% url 'catalog:employee_category_list' %}"
+                class="management-cancel-button"
+            >
+                CANCELAR
+            </a>
+
+            <button type="submit" class="management-primary-button">
+                {{ button_text }}
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

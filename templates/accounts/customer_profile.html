@@ -1,0 +1,163 @@
+
+{% extends "accounts/base_auth.html" %}
+
+{% block title %}Mi perfil | OLIMPO{% endblock %}
+
+{% block content %}
+
+<style>
+    .profile-container {
+        margin-top: 25px;
+        animation: profileAppear .5s ease both;
+    }
+
+    .profile-field {
+        margin-bottom: 18px;
+    }
+
+    .profile-field label {
+        display: block;
+        margin-bottom: 8px;
+        color: #c7bfdc;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .profile-field input,
+    .profile-field textarea {
+        width: 100%;
+        padding: 13px;
+        border-radius: 8px;
+        border: 1px solid #343047;
+        background: #11101b;
+        color: #fff;
+        font-family: inherit;
+        outline: none;
+        transition: border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .profile-field input:focus,
+    .profile-field textarea:focus {
+        border-color: #9274ff;
+        box-shadow: 0 0 12px rgba(146, 116, 255, .15);
+    }
+
+    .profile-error {
+        color: #ff8585;
+        font-size: 12px;
+        margin-top: 7px;
+    }
+
+    .profile-message {
+        padding: 12px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        background: #20203a;
+        color: #c7b8ff;
+        font-size: 13px;
+    }
+
+    .profile-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 25px;
+    }
+
+    .profile-back {
+        display: block;
+        text-align: center;
+        color: #b8a6ff;
+        font-size: 12px;
+        font-weight: bold;
+        text-decoration: none;
+        letter-spacing: .5px;
+    }
+
+    .profile-back:hover {
+        color: white;
+    }
+
+    @keyframes profileAppear {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="auth-heading">
+
+    <span class="section-kicker">CUENTA OLIMPO</span>
+
+    <h1>MI <span>PERFIL.</span></h1>
+
+    <p>Consulta y actualiza tus datos personales.</p>
+
+</div>
+
+<div class="profile-container">
+
+    {% for message in messages %}
+        <div class="profile-message">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {% for field in form %}
+
+            <div class="profile-field">
+
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% for error in field.errors %}
+                    <p class="profile-error">
+                        {{ error }}
+                    </p>
+                {% endfor %}
+
+            </div>
+
+        {% endfor %}
+
+        {% if form.non_field_errors %}
+
+            {% for error in form.non_field_errors %}
+                <p class="profile-error">{{ error }}</p>
+            {% endfor %}
+
+        {% endif %}
+
+        <div class="profile-actions">
+
+            <button type="submit" class="auth-submit">
+                GUARDAR CAMBIOS
+            </button>
+
+            <a
+                href="{% url 'accounts:customer_dashboard' %}"
+                class="profile-back"
+            >
+                ← VOLVER A MI CUENTA
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,107 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Administración | OLIMPO{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/catalog.css' %}">
+    <link rel="stylesheet" href="{% static 'css/management.css' %}">
+    <link rel="stylesheet" href="{% static 'css/inventory.css' %}">
+</head>
+
+<body class="management-page">
+
+    <header class="management-header">
+
+        <a href="{% url 'accounts:employee_dashboard' %}" class="management-brand">
+
+            <span class="brand-symbol">O</span>
+
+            <span class="brand-name">
+                <strong>OLIMPO</strong>
+                <small>ADMINISTRATION</small>
+            </span>
+
+        </a>
+
+
+        <nav class="management-nav">
+
+            <a href="{% url 'accounts:employee_dashboard' %}">
+                Panel principal
+            </a>
+
+            <a href="{% url 'catalog:employee_product_list' %}">
+                Productos
+            </a>
+
+            <a href="{% url 'catalog:employee_category_list' %}">
+                Categorías
+            </a>
+
+            <a href="{% url 'catalog:inventory_list' %}">
+                Inventario
+            </a>
+
+        </nav>
+
+
+        <div class="management-user">
+
+            <span>
+                {{ request.user.first_name|default:request.user.username }}
+            </span>
+
+            <form method="post" action="{% url 'accounts:logout' %}">
+                {% csrf_token %}
+
+                <button type="submit" class="management-logout">
+                    Cerrar sesión
+                </button>
+            </form>
+
+        </div>
+
+    </header>
+
+
+    <main class="management-main">
+
+        {% if messages %}
+
+            <section class="management-messages">
+
+                {% for message in messages %}
+
+                    <div class="management-message {{ message.tags }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            </section>
+
+        {% endif %}
+
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <footer class="management-footer">
+
+        <span>© 2026 OLIMPO HARDWARE STORE</span>
+
+        <span>Panel de administración</span>
+
+    </footer>
+
+</body>
+</html>

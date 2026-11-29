@@ -11,8 +11,16 @@ urlpatterns = [
     # Autenticación
     path("", include("apps.accounts.urls")),
 
+    # Catálogo de productos
+    path("", include("apps.catalog.urls")),
+
     # Página pública
     path("", include("apps.core.urls")),
+
+    # Carrito de compras y pedidos
+    path("compras/", include("apps.orders.urls")),
+    
+
 ]
 
 

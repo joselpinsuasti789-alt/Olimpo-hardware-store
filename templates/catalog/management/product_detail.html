@@ -1,0 +1,138 @@
+
+{% extends "catalog/base_catalog.html" %}
+
+{% block title %}{{ product.name }} | OLIMPO{% endblock %}
+
+{% block content %}
+
+<div class="product-breadcrumb">
+    <a href="{% url 'catalog:product_list' %}">Catálogo</a>
+    <span>/</span>
+    <span>{{ product.category.name }}</span>
+    <span>/</span>
+    <strong>{{ product.name }}</strong>
+</div>
+
+<section class="product-detail">
+
+    <div class="detail-gallery">
+
+        <div class="detail-main-image">
+
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <div class="image-placeholder detail-placeholder">
+                    <span>OLIMPO</span>
+                    <strong>Sin fotografía</strong>
+                    <small>Imagen próximamente</small>
+                </div>
+            {% endif %}
+
+        </div>
+
+        {% if product.gallery.all %}
+            <div class="detail-thumbnails">
+
+                {% for photo in product.gallery.all %}
+                    <div class="detail-thumbnail">
+                        <img
+                            src="{{ photo.image.url }}"
+                            alt="{{ photo.alt_text|default:product.name }}"
+                        >
+                    </div>
+                {% endfor %}
+
+            </div>
+        {% endif %}
+
+    </div>
+
+    <div class="detail-information">
+
+        <div class="product-meta">
+            <span>{{ product.brand }}</span>
+            <span>{{ product.category.name }}</span>
+        </div>
+
+        <h1>{{ product.name }}</h1>
+
+        <p class="product-sku">
+            Código de producto: {{ product.sku }}
+        </p>
+
+        <div class="detail-description">
+            {{ product.description|linebreaks }}
+        </div>
+
+        <div class="detail-price">
+
+            {% if product.discount_price %}
+                <span class="old-price">
+                    ${{ product.price|floatformat:0 }} COP
+                </span>
+            {% endif %}
+
+            <strong>
+                ${{ product.current_price|floatformat:0 }} COP
+            </strong>
+
+        </div>
+
+        <div class="detail-stock">
+            <span>Disponibilidad:</span>
+            <strong>{{ product.stock_status }}</strong>
+        </div>
+
+        {% if product.is_available %}
+            <p class="stock-quantity">
+                Existencias registradas: {{ product.stock }} unidades.
+            </p>
+        {% endif %}
+
+        <div class="purchase-notice">
+            El carrito y el proceso de compra se habilitarán
+            en la siguiente etapa de desarrollo.
+        </div>
+
+        <a href="{% url 'catalog:product_list' %}" class="back-catalog">
+            ← VOLVER AL CATÁLOGO
+        </a>
+
+    </div>
+
+</section>
+
+<section class="specifications-section">
+
+    <span class="catalog-eyebrow">INFORMACIÓN DEL PRODUCTO</span>
+
+    <h2>Especificaciones técnicas</h2>
+
+    {% if product.specifications %}
+
+        <dl class="specifications-grid">
+
+            {% for key, value in product.specifications.items %}
+
+                <div class="specification-item">
+                    <dt>{{ key|capfirst }}</dt>
+                    <dd>{{ value }}</dd>
+                </div>
+
+            {% endfor %}
+
+        </dl>
+
+    {% else %}
+
+        <p class="no-specifications">
+            Las especificaciones técnicas de este producto
+            estarán disponibles próximamente.
+        </p>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

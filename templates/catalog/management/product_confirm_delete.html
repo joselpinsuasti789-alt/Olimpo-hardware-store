@@ -1,0 +1,71 @@
+
+{% extends "catalog/management/base_management.html" %}
+
+{% block title %}Eliminar producto | OLIMPO{% endblock %}
+
+{% block content %}
+
+<section class="management-heading">
+
+    <div>
+        <span class="management-eyebrow">ADMINISTRACIÓN / INVENTARIO</span>
+        <h1>Eliminar producto</h1>
+        <p>Confirma la operación antes de continuar.</p>
+    </div>
+
+</section>
+
+
+<section class="delete-confirmation-panel">
+
+    <div class="delete-warning-icon">
+        !
+    </div>
+
+    <h2>¿Estás seguro de eliminar este producto?</h2>
+
+    <p>
+        Esta acción eliminará el registro del producto y sus fotografías
+        asociadas. No se puede deshacer.
+    </p>
+
+
+    <div class="delete-product-information">
+
+        <span>PRODUCTO SELECCIONADO</span>
+
+        <strong>{{ product.name }}</strong>
+
+        <small>
+            Marca: {{ product.brand }} |
+            SKU: {{ product.sku }}
+        </small>
+
+        <small>
+            Categoría: {{ product.category.name }}
+        </small>
+
+    </div>
+
+
+    <form method="post" class="delete-confirmation-actions">
+
+        {% csrf_token %}
+
+        <a
+            href="{% url 'catalog:employee_product_list' %}"
+            class="management-cancel-button"
+        >
+            CANCELAR
+        </a>
+
+        <button type="submit" class="management-danger-button">
+            SÍ, ELIMINAR PRODUCTO
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}
+

@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detalle del pedido | OLIMPO</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#0b0d16;color:#f4f5fb}
+a{color:#b8a6ff;text-decoration:none}
+header{padding:20px 6%;background:#111421;border-bottom:1px solid #252b40}
+.logo{font-size:26px;font-weight:900;letter-spacing:3px}.logo span{color:#9274ff}
+main{width:90%;max-width:900px;margin:40px auto}
+.panel{background:#141929;border:1px solid #252b40;border-radius:12px;padding:25px;margin-top:20px}
+.muted{color:#a5a9ba}
+.row{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid #252b40}
+.row:last-child{border-bottom:0}
+.status{display:inline-block;padding:7px 12px;border-radius:20px;background:#25203e;color:#c4b6ff;margin-top:12px}
+h1{margin-bottom:10px}
+h2{margin-bottom:15px}
+.total{font-size:21px;font-weight:bold}
+</style>
+</head>
+<body>
+<header><a href="/" class="logo">OLIMPO<span>.</span></a></header>
+<main>
+<h1>Pedido {{ order.order_number }}</h1>
+<p class="muted">Gracias por comprar en OLIMPO.</p>
+
+<section class="panel">
+<h2>Estado del pedido</h2>
+<span class="status">{{ order.get_status_display }}</span>
+<p class="muted" style="margin-top:12px">Fecha: {{ order.created_at|date:"d/m/Y H:i" }}</p>
+<p class="muted">Pago: {{ order.get_payment_status_display }}</p>
+</section>
+
+<section class="panel">
+<h2>Productos comprados</h2>
+{% for item in order.items.all %}
+<div class="row">
+<div>
+<strong>{{ item.product_name }}</strong>
+<p class="muted" style="margin-top:6px">Cantidad: {{ item.quantity }} · SKU: {{ item.product_sku }}</p>
+</div>
+<strong>${{ item.line_total|floatformat:0 }}</strong>
+</div>
+{% endfor %}
+<div class="row"><span>Subtotal</span><strong>${{ order.subtotal|floatformat:0 }}</strong></div>
+<div class="row"><span>Envío</span><strong>${{ order.shipping_cost|floatformat:0 }}</strong></div>
+<div class="row total"><span>Total</span><strong>${{ order.total|floatformat:0 }} COP</strong></div>
+</section>
+
+<section class="panel">
+<h2>Datos de entrega</h2>
+<p>{{ order.shipping_name }}</p>
+<p class="muted" style="margin-top:8px">{{ order.shipping_phone }}</p>
+<p class="muted" style="margin-top:8px">{{ order.shipping_address }}</p>
+</section>
+
+<p style="margin-top:25px"><a href="{% url 'orders:order_history' %}">← Volver a mis pedidos</a></p>
+</main>
+</body>
+</html>

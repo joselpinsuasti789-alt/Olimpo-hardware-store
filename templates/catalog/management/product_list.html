@@ -1,0 +1,220 @@
+
+{% extends "catalog/management/base_management.html" %}
+
+{% block title %}Gestión de productos | OLIMPO{% endblock %}
+
+{% block content %}
+
+<section class="management-heading">
+
+    <div>
+        <span class="management-eyebrow">ADMINISTRACIÓN / INVENTARIO</span>
+        <h1>Gestión de productos</h1>
+        <p>Consulta y administra los productos registrados en OLIMPO.</p>
+    </div>
+
+    <a
+        href="{% url 'catalog:employee_product_create' %}"
+        class="management-primary-button"
+    >
+        + REGISTRAR PRODUCTO
+    </a>
+
+</section>
+
+
+<section class="management-summary">
+
+    <div class="summary-card">
+        <span>Productos registrados</span>
+        <strong>{{ products|length }}</strong>
+    </div>
+
+    <div class="summary-card">
+        <span>Resultados de búsqueda</span>
+        <strong>
+            {% if search_query %}
+                Filtrados
+            {% else %}
+                Todos
+            {% endif %}
+        </strong>
+    </div>
+
+</section>
+
+
+<section class="management-panel">
+
+    <div class="management-panel-heading">
+        <div>
+            <h2>Inventario de productos</h2>
+            <p>Busca, consulta, modifica o elimina productos.</p>
+        </div>
+    </div>
+
+
+    <form method="get" class="management-search">
+
+        <input
+            type="search"
+            name="q"
+            value="{{ search_query }}"
+            placeholder="Buscar por nombre, marca, SKU o categoría..."
+            aria-label="Buscar productos"
+        >
+
+        <button type="submit" class="management-secondary-button">
+            BUSCAR
+        </button>
+
+        {% if search_query %}
+            <a
+                href="{% url 'catalog:employee_product_list' %}"
+                class="management-clear-button"
+            >
+                Limpiar
+            </a>
+        {% endif %}
+
+    </form>
+
+
+    {% if products %}
+
+        <div class="management-table-wrapper">
+
+            <table class="management-table">
+
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>SKU</th>
+                        <th>Categoría</th>
+                        <th>Precio</th>
+                        <th>Existencias</th>
+                        <th>Publicación</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for product in products %}
+
+                        <tr>
+
+                            <td>
+                                <div class="management-product">
+
+                                    {% if product.image %}
+                                        <img
+                                            src="{{ product.image.url }}"
+                                            alt="{{ product.name }}"
+                                        >
+                                    {% else %}
+                                        <div class="management-product-placeholder">
+                                            O
+                                        </div>
+                                    {% endif %}
+
+                                    <div>
+                                        <strong>{{ product.name }}</strong>
+                                        <small>{{ product.brand }}</small>
+                                    </div>
+
+                                </div>
+                            </td>
+
+
+                            <td>{{ product.sku }}</td>
+
+
+                            <td>
+                                {{ product.category.name }}
+                            </td>
+
+
+                            <td>
+                                <strong>
+                                    ${{ product.current_price|floatformat:0 }}
+                                </strong>
+                                <small>COP</small>
+                            </td>
+
+
+                            <td>{{ product.stock }}</td>
+
+
+                            <td>
+                                {% if product.is_published %}
+                                    <span class="management-status published">
+                                        Publicado
+                                    </span>
+                                {% else %}
+                                    <span class="management-status draft">
+                                        No publicado
+                                    </span>
+                                {% endif %}
+                            </td>
+
+
+                            <td>
+                                <div class="management-actions">
+
+                                    <a
+                                        href="{% url 'catalog:employee_product_update' product.pk %}"
+                                        class="action-edit"
+                                        title="Modificar producto"
+                                    >
+                                        Editar
+                                    </a>
+
+                                    <a
+                                        href="{% url 'catalog:employee_product_delete' product.pk %}"
+                                        class="action-delete"
+                                        title="Eliminar producto"
+                                    >
+                                        Eliminar
+                                    </a>
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <div class="management-empty">
+
+            <span class="empty-icon">◇</span>
+
+            <h3>No hay productos para mostrar</h3>
+
+            <p>
+                {% if search_query %}
+                    No encontramos productos que coincidan con tu búsqueda.
+                {% else %}
+                    Todavía no has registrado productos en OLIMPO.
+                {% endif %}
+            </p>
+
+            <a href="{% url 'catalog:employee_product_create' %}">
+                Registrar primer producto
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

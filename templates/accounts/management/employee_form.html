@@ -1,0 +1,173 @@
+
+{% extends "accounts/base_auth.html" %}
+
+{% block title %}{{ page_title }} | OLIMPO{% endblock %}
+
+{% block content %}
+
+<style>
+    .employee-form-container {
+        margin-top: 25px;
+        animation: employeeAppear .5s ease both;
+    }
+
+    .employee-form-field {
+        margin-bottom: 18px;
+    }
+
+    .employee-form-field label {
+        display: block;
+        margin-bottom: 8px;
+        color: #c7bfdc;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .employee-form-field input,
+    .employee-form-field select,
+    .employee-form-field textarea {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #343047;
+        border-radius: 8px;
+        background: #11101b;
+        color: white;
+        font-family: inherit;
+        outline: none;
+    }
+
+    .employee-form-field input:focus,
+    .employee-form-field select:focus {
+        border-color: #9274ff;
+        box-shadow: 0 0 12px rgba(146, 116, 255, .15);
+    }
+
+    .employee-form-field input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: #7957ed;
+        vertical-align: middle;
+    }
+
+    .employee-form-field:has(input[type="checkbox"]) {
+        display: flex;
+        align-items: center;
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+        gap: 12px;
+    }
+
+    .employee-form-field:has(input[type="checkbox"]) label {
+        margin: 0;
+    }
+
+    .employee-errors {
+        color: #ff8585;
+        font-size: 12px;
+        margin-top: 7px;
+    }
+
+    .employee-form-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 25px;
+    }
+
+    .employee-form-back {
+        text-align: center;
+        color: #b8a6ff;
+        font-size: 12px;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    @keyframes employeeAppear {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+
+<div class="auth-heading">
+
+    <span class="section-kicker">SISTEMA INTERNO OLIMPO</span>
+
+    <h1>
+        {{ page_title|upper }}
+    </h1>
+
+    {% if is_creation %}
+        <p>Registra una nueva cuenta para un integrante del equipo.</p>
+    {% else %}
+        <p>Actualiza la información y los permisos del empleado.</p>
+    {% endif %}
+
+</div>
+
+
+<div class="employee-form-container">
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            {% for error in form.non_field_errors %}
+                <p class="employee-errors">{{ error }}</p>
+            {% endfor %}
+        {% endif %}
+
+
+        {% for field in form %}
+
+            <div class="employee-form-field">
+
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% if field.help_text %}
+                    <small style="display:block;color:#9690a9;margin-top:6px;">
+                        {{ field.help_text }}
+                    </small>
+                {% endif %}
+
+                {% for error in field.errors %}
+                    <p class="employee-errors">{{ error }}</p>
+                {% endfor %}
+
+            </div>
+
+        {% endfor %}
+
+
+        <div class="employee-form-actions">
+
+            <button type="submit" class="auth-submit">
+                {{ button_text }}
+            </button>
+
+            <a
+                href="{% url 'accounts:employee_list' %}"
+                class="employee-form-back"
+            >
+                ← VOLVER A LA LISTA DE EMPLEADOS
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

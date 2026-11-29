@@ -1,0 +1,344 @@
+
+{% extends "accounts/base_auth.html" %}
+
+{% block title %}Gestión de personal | OLIMPO{% endblock %}
+
+{% block content %}
+
+<style>
+    .staff-heading {
+        margin-bottom: 25px;
+    }
+
+    .staff-heading h1 {
+        margin: 12px 0;
+    }
+
+    .staff-summary {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin: 25px 0;
+    }
+
+    .staff-stat {
+        padding: 17px;
+        border: 1px solid #302a45;
+        border-radius: 10px;
+        background: #11101e;
+    }
+
+    .staff-stat strong {
+        display: block;
+        color: #b99aff;
+        font-size: 22px;
+        margin-bottom: 5px;
+    }
+
+    .staff-stat span {
+        color: #aaa5bb;
+        font-size: 12px;
+    }
+
+    .staff-toolbar {
+        display: flex;
+        gap: 10px;
+        margin: 20px 0;
+        flex-wrap: wrap;
+    }
+
+    .staff-toolbar input {
+        flex: 1;
+        min-width: 180px;
+        padding: 12px;
+        border: 1px solid #343047;
+        border-radius: 8px;
+        background: #11101b;
+        color: white;
+    }
+
+    .staff-button {
+        display: inline-block;
+        padding: 12px 16px;
+        background: #7957ed;
+        color: white;
+        border-radius: 7px;
+        border: none;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .staff-button:hover {
+        background: #9274ff;
+    }
+
+    .staff-button.secondary {
+        background: #27243a;
+        color: #c9baff;
+    }
+
+    .staff-table-container {
+        width: 100%;
+        overflow-x: auto;
+        border: 1px solid #302a45;
+        border-radius: 10px;
+    }
+
+    .staff-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 650px;
+    }
+
+    .staff-table th,
+    .staff-table td {
+        text-align: left;
+        padding: 14px 12px;
+        border-bottom: 1px solid #302a45;
+        font-size: 12px;
+    }
+
+    .staff-table th {
+        color: #b99aff;
+        background: #171426;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+    }
+
+    .staff-table td {
+        color: #ddd9e9;
+    }
+
+    .staff-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .staff-status {
+        display: inline-block;
+        padding: 6px 9px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: bold;
+    }
+
+    .staff-status.active {
+        background: #153b2b;
+        color: #80e6b1;
+    }
+
+    .staff-status.inactive {
+        background: #43232c;
+        color: #ff9ca8;
+    }
+
+    .staff-message {
+        padding: 12px;
+        margin: 10px 0;
+        background: #20203a;
+        color: #d6ccff;
+        border-radius: 8px;
+        font-size: 13px;
+    }
+
+    .staff-empty {
+        text-align: center !important;
+        padding: 35px !important;
+        color: #aaa5bb !important;
+    }
+
+    .staff-back {
+        display: inline-block;
+        margin-top: 22px;
+        color: #b99aff;
+        font-size: 12px;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    @media(max-width: 600px) {
+        .staff-summary {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="staff-heading">
+
+    <span class="section-kicker">SISTEMA INTERNO OLIMPO</span>
+
+    <h1>GESTIÓN DE <span>PERSONAL.</span></h1>
+
+    <p>
+        Administra las cuentas, cargos y estados
+        de los empleados de OLIMPO.
+    </p>
+
+</div>
+
+
+{% for message in messages %}
+    <div class="staff-message">{{ message }}</div>
+{% endfor %}
+
+
+<div class="staff-summary">
+
+    <div class="staff-stat">
+        <strong>{{ total_employees }}</strong>
+        <span>EMPLEADOS ENCONTRADOS</span>
+    </div>
+
+    <div class="staff-stat">
+        <strong>{{ active_employees }}</strong>
+        <span>CUENTAS ACTIVAS</span>
+    </div>
+
+    <div class="staff-stat">
+        <strong>{{ inactive_employees }}</strong>
+        <span>CUENTAS INACTIVAS</span>
+    </div>
+
+</div>
+
+
+<div class="staff-toolbar">
+
+    <form method="GET" style="display:flex;gap:10px;flex:1;">
+
+        <input
+            type="search"
+            name="q"
+            placeholder="Buscar empleado..."
+            value="{{ search_query }}"
+        >
+
+        <button type="submit" class="staff-button">
+            BUSCAR
+        </button>
+
+    </form>
+
+    <a
+        href="{% url 'accounts:employee_create' %}"
+        class="staff-button"
+    >
+        + NUEVO EMPLEADO
+    </a>
+
+</div>
+
+
+<div class="staff-table-container">
+
+    <table class="staff-table">
+
+        <thead>
+            <tr>
+                <th>Empleado</th>
+                <th>Código</th>
+                <th>Cargo</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for employee in employees %}
+
+                <tr>
+
+                    <td>
+                        <strong>
+                            {{ employee.get_full_name|default:employee.username }}
+                        </strong>
+
+                        <br>
+
+                        <span style="color:#9690a9;">
+                            {{ employee.email }}
+                        </span>
+
+                        <br>
+
+                        <span style="color:#9690a9;">
+                            @{{ employee.username }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {{ employee.employee_profile.employee_code|default:"Sin código" }}
+                    </td>
+
+                    <td>
+                        {{ employee.get_employee_role_display }}
+                    </td>
+
+                    <td>
+
+                        {% if employee.is_active %}
+
+                            <span class="staff-status active">
+                                ACTIVO
+                            </span>
+
+                        {% else %}
+
+                            <span class="staff-status inactive">
+                                INACTIVO
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {% if not request.user.is_superuser and employee.employee_role == "administrator" or not request.user.is_superuser and employee.is_superuser %}
+
+                            <span style="color:#a5a9ba;font-size:11px;">
+                                Protegido
+                            </span>
+
+                        {% else %}
+
+                            <a
+                                href="{% url 'accounts:employee_update' employee.pk %}"
+                                class="staff-button secondary"
+                            >
+                                EDITAR
+                            </a>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+            {% empty %}
+
+                <tr>
+                    <td colspan="5" class="staff-empty">
+                        No se encontraron empleados registrados.
+                    </td>
+                </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+
+<a
+    href="{% url 'accounts:employee_dashboard' %}"
+    class="staff-back"
+>
+    ← VOLVER AL PORTAL DEL EQUIPO
+</a>
+
+{% endblock %}

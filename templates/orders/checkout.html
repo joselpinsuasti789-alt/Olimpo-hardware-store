@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finalizar compra | OLIMPO</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#0b0d16;color:#f4f5fb}
+a{color:#b8a6ff;text-decoration:none}
+header{padding:20px 6%;background:#111421;border-bottom:1px solid #252b40}
+.logo{font-size:26px;font-weight:900;letter-spacing:3px}.logo span{color:#9274ff}
+main{width:90%;max-width:1050px;margin:40px auto}
+h1{margin-bottom:10px}
+.muted{color:#a5a9ba}
+.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:25px;margin-top:28px}
+.panel{background:#141929;border:1px solid #252b40;border-radius:12px;padding:25px}
+h2{font-size:20px;margin-bottom:20px}
+label{display:block;margin:15px 0 7px;color:#c5c8d5}
+input,textarea{width:100%;padding:13px;border:1px solid #30364d;background:#0b0d16;color:white;border-radius:7px;font:inherit}
+textarea{min-height:90px;resize:vertical}
+button{width:100%;border:0;padding:14px;background:#7957ed;border-radius:7px;color:white;font-weight:bold;margin-top:22px;cursor:pointer}
+button:hover{background:#9274ff}
+.row{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid #252b40}
+.total{font-size:20px;margin-top:18px}
+.message{background:#20263b;color:#ded7ff;padding:12px;border-radius:7px;margin:12px 0}
+@media(max-width:750px){.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><a href="/" class="logo">OLIMPO<span>.</span></a></header>
+<main>
+<h1>Finalizar compra</h1>
+<p class="muted">Confirma tus datos de entrega y revisa el resumen de tu pedido.</p>
+
+{% for message in messages %}
+<div class="message">{{ message }}</div>
+{% endfor %}
+
+<div class="layout">
+<section class="panel">
+<h2>Datos de entrega</h2>
+<form method="POST">
+{% csrf_token %}
+
+<label for="shipping_name">Nombre de quien recibe</label>
+<input id="shipping_name" type="text" name="shipping_name" value="{{ shipping_name }}" required maxlength="150">
+
+<label for="shipping_phone">Teléfono de contacto</label>
+<input id="shipping_phone" type="tel" name="shipping_phone" value="{{ shipping_phone }}" required maxlength="20">
+
+<label for="shipping_address">Dirección de entrega</label>
+<textarea id="shipping_address" name="shipping_address" required maxlength="250">{{ shipping_address }}</textarea>
+
+<p class="muted" style="margin-top:18px;font-size:13px">
+Pago de demostración: al confirmar, el sistema registrará el pago como aprobado.
+No se realizará ningún cobro real ni debes introducir datos bancarios.
+</p>
+
+<button type="submit">CONFIRMAR COMPRA</button>
+</form>
+</section>
+
+<aside class="panel">
+<h2>Resumen del pedido</h2>
+{% for item in cart_items %}
+<div class="row">
+<span>{{ item.product.name }} × {{ item.quantity }}</span>
+<strong>${{ item.line_total|floatformat:0 }}</strong>
+</div>
+{% endfor %}
+<div class="row"><span>Subtotal</span><strong>${{ subtotal|floatformat:0 }}</strong></div>
+<div class="row"><span>Envío simulado</span><strong>$0</strong></div>
+<div class="row total"><strong>Total</strong><strong>${{ subtotal|floatformat:0 }} COP</strong></div>
+<a href="{% url 'orders:cart' %}" style="display:inline-block;margin-top:20px">← Volver al carrito</a>
+</aside>
+</div>
+</main>
+</body>
+</html>

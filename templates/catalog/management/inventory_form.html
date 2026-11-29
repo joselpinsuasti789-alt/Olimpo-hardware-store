@@ -1,0 +1,100 @@
+
+{% extends "catalog/management/base_management.html" %}
+
+{% block title %}Ajustar existencias | OLIMPO{% endblock %}
+
+{% block content %}
+
+<section class="management-heading">
+
+    <div>
+        <span class="management-eyebrow">ADMINISTRACIÓN / INVENTARIO</span>
+        <h1>Ajustar existencias</h1>
+        <p>Actualiza la cantidad disponible de un producto.</p>
+    </div>
+
+    <a
+        href="{% url 'catalog:inventory_list' %}"
+        class="management-secondary-button"
+    >
+        VOLVER AL INVENTARIO
+    </a>
+
+</section>
+
+
+<section class="management-form-panel">
+
+    <div class="inventory-product-information">
+
+        <span>PRODUCTO SELECCIONADO</span>
+
+        <h2>{{ product.name }}</h2>
+
+        <p>Marca: {{ product.brand }}</p>
+
+        <p>SKU: {{ product.sku }}</p>
+
+        <p>Categoría: {{ product.category.name }}</p>
+
+        <div class="inventory-current-stock">
+            Existencias actuales:
+            <strong>{{ product.stock }} unidades</strong>
+        </div>
+
+    </div>
+
+
+    <form method="post" class="management-form">
+
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="management-form-errors">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="management-field">
+
+            <label for="{{ form.stock.id_for_label }}">
+                Nueva cantidad de existencias
+            </label>
+
+            {{ form.stock }}
+
+            {% for error in form.stock.errors %}
+                <small class="management-field-error">
+                    {{ error }}
+                </small>
+            {% endfor %}
+
+            <small class="field-help">
+                Introduce la cantidad total que quedará registrada
+                en el inventario. Puedes utilizar cero si el producto
+                está agotado.
+            </small>
+
+        </div>
+
+
+        <div class="management-form-actions">
+
+            <a
+                href="{% url 'catalog:inventory_list' %}"
+                class="management-cancel-button"
+            >
+                CANCELAR
+            </a>
+
+            <button type="submit" class="management-primary-button">
+                ACTUALIZAR INVENTARIO
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

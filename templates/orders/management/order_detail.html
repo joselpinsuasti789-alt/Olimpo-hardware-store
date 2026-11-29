@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detalle del pedido | OLIMPO</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#0b0d16;color:#f4f5fb}
+a{color:#b8a6ff;text-decoration:none}
+header{padding:20px 6%;background:#111421;border-bottom:1px solid #252b40;display:flex;justify-content:space-between}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px}
+.logo span{color:#9274ff}
+main{width:90%;max-width:1000px;margin:40px auto}
+.kicker{font-size:11px;letter-spacing:3px;color:#a58aff;font-weight:bold}
+h1{font-size:30px;margin:12px 0}
+h2{font-size:19px;margin-bottom:20px}
+.muted{color:#a5a9ba;font-size:13px}
+.panel{padding:25px;margin-top:22px;background:#141929;border:1px solid #252b40;border-radius:12px}
+.row{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid #252b40}
+.row:last-child{border-bottom:0}
+.status{display:inline-block;margin-top:12px;padding:8px 13px;border-radius:20px;background:#28213f;color:#c8b7ff;font-size:12px}
+input,select{width:100%;padding:13px;background:#0b0d16;border:1px solid #30364d;border-radius:8px;color:white;margin:12px 0}
+button{padding:13px 20px;background:#7957ed;border:0;border-radius:8px;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#9274ff}
+.message{background:#20263b;padding:13px;border-radius:7px;color:#d6ccff;margin:10px 0}
+.total{font-size:20px;font-weight:bold}
+.product-name{font-weight:bold}
+@media(max-width:650px){.row{flex-direction:column;gap:8px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="/" class="logo">OLIMPO<span>.</span></a>
+<a href="{% url 'orders:employee_order_list' %}">← Todos los pedidos</a>
+</header>
+
+<main>
+
+<span class="kicker">ADMINISTRACIÓN · DETALLE</span>
+<h1>{{ order.order_number }}</h1>
+<p class="muted">Pedido registrado el {{ order.created_at|date:"d/m/Y H:i" }}</p>
+
+<div class="messages">
+{% for message in messages %}
+<div class="message">{{ message }}</div>
+{% endfor %}
+</div>
+
+<section class="panel">
+<h2>Estado del pedido</h2>
+
+<span class="status">{{ order.get_status_display }}</span>
+
+<p class="muted" style="margin-top:15px">
+Estado del pago: {{ order.get_payment_status_display }}
+</p>
+
+{% if can_change_status %}
+
+<form method="POST" action="{% url 'orders:employee_order_update_status' order.pk %}">
+{% csrf_token %}
+
+<label for="status">Actualizar estado del pedido</label>
+
+<select name="status" id="status" required>
+{% for value, label in available_statuses %}
+<option value="{{ value }}">{{ label }}</option>
+{% endfor %}
+</select>
+
+<button type="submit">ACTUALIZAR ESTADO</button>
+</form>
+
+{% else %}
+
+<p class="muted" style="margin-top:18px">
+Este pedido ha alcanzado un estado final y no admite más cambios.
+</p>
+
+{% endif %}
+
+{% if order.status == "cancelled" %}
+<p class="muted" style="margin-top:15px">
+Las unidades de los productos asociados fueron devueltas al inventario cuando se canceló el pedido.
+</p>
+{% endif %}
+
+</section>
+
+<section class="panel">
+<h2>Productos del pedido</h2>
+
+{% for item in order.items.all %}
+
+<div class="row">
+<div>
+<p class="product-name">{{ item.product_name }}</p>
+<p class="muted" style="margin-top:7px">
+SKU: {{ item.product_sku }} · Cantidad: {{ item.quantity }}
+</p>
+</div>
+
+<strong>${{ item.line_total|floatformat:0 }} COP</strong>
+</div>
+
+{% empty %}
+<p class="muted">Este pedido no tiene productos registrados.</p>
+{% endfor %}
+
+<div class="row">
+<span>Subtotal</span>
+<strong>${{ order.subtotal|floatformat:0 }}</strong>
+</div>
+
+<div class="row">
+<span>Envío</span>
+<strong>${{ order.shipping_cost|floatformat:0 }}</strong>
+</div>
+
+<div class="row total">
+<span>Total</span>
+<strong>${{ order.total|floatformat:0 }} COP</strong>
+</div>
+
+</section>
+
+<section class="panel">
+<h2>Información del cliente y entrega</h2>
+
+<div class="row">
+<span class="muted">Usuario</span>
+<strong>{{ order.customer.username }}</strong>
+</div>
+
+<div class="row">
+<span class="muted">Nombre de quien recibe</span>
+<strong>{{ order.shipping_name }}</strong>
+</div>
+
+<div class="row">
+<span class="muted">Teléfono</span>
+<strong>{{ order.shipping_phone }}</strong>
+</div>
+
+<div class="row">
+<span class="muted">Dirección</span>
+<strong>{{ order.shipping_address }}</strong>
+</div>
+
+</section>
+
+<p style="margin:25px 0">
+<a href="{% url 'orders:employee_order_list' %}">← Volver a la gestión de pedidos</a>
+</p>
+
+</main>
+</body>
+</html>

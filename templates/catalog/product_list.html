@@ -1,0 +1,260 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo | OLIMPO</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b0d16;
+            color: #f4f5fb;
+        }
+        a { color: inherit; text-decoration: none; }
+        .topbar {
+            background: #111421;
+            border-bottom: 1px solid #252b40;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+        .logo { font-size: 27px; font-weight: 900; letter-spacing: 3px; }
+        .logo span { color: #9274ff; }
+        .nav-links { display: flex; gap: 25px; color: #c2c5d5; font-size: 14px; }
+        .nav-links a:hover { color: #a58aff; }
+        .container { width: 88%; max-width: 1400px; margin: 40px auto; }
+        .heading { margin-bottom: 28px; }
+        .heading small { color: #9b83ff; letter-spacing: 3px; font-weight: bold; }
+        .heading h1 { font-size: 36px; margin: 12px 0; }
+        .heading p { color: #a5a9ba; }
+        .search-form { display: flex; gap: 10px; margin: 25px 0 35px; }
+        .search-form input {
+            flex: 1; padding: 15px 18px; border-radius: 9px;
+            border: 1px solid #30364d; background: #151a29;
+            color: white; outline: none;
+        }
+        .search-form input:focus { border-color: #9274ff; }
+        .search-form button {
+            padding: 0 25px; border: 0; border-radius: 9px;
+            background: #7957ed; color: white; font-weight: bold;
+            cursor: pointer;
+        }
+        .layout { display: grid; grid-template-columns: 230px 1fr; gap: 30px; }
+        .sidebar {
+            background: #121625; border: 1px solid #252b40;
+            padding: 22px; border-radius: 12px; height: fit-content;
+        }
+        .sidebar h3 { margin-bottom: 18px; font-size: 17px; }
+        .category-link {
+            display: block; padding: 10px 8px; color: #b9bdce;
+            border-radius: 6px; font-size: 14px;
+        }
+        .category-link:hover, .category-link.active {
+            background: #25203e; color: #b6a3ff;
+        }
+        .subcategory { padding-left: 20px; font-size: 13px; }
+        .results-header {
+            display: flex; justify-content: space-between;
+            align-items: center; margin-bottom: 20px; gap: 10px;
+        }
+        .results-header p { color: #a5a9ba; font-size: 14px; }
+        .product-grid {
+            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background: #141929; border: 1px solid #252b40;
+            border-radius: 13px; overflow: hidden; transition: .25s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px); border-color: #7957ed;
+            box-shadow: 0 12px 35px #0005;
+        }
+        .product-image {
+            height: 210px; background: #1b2031;
+            display: flex; justify-content: center; align-items: center;
+            overflow: hidden; position: relative;
+        }
+        .product-image img { width: 100%; height: 100%; object-fit: contain; padding: 15px; }
+        .no-image { color: #777f98; font-size: 13px; }
+        .tag {
+            position: absolute; top: 12px; left: 12px;
+            background: #7957ed; padding: 6px 9px;
+            border-radius: 5px; font-size: 10px; font-weight: bold;
+        }
+        .product-info { padding: 18px; }
+        .product-category { color: #a58aff; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+        .product-info h3 { font-size: 16px; margin: 10px 0; line-height: 1.4; }
+        .description {
+            color: #9da3b7; font-size: 13px; line-height: 1.5;
+            min-height: 40px;
+        }
+        .price { font-size: 20px; font-weight: bold; margin: 15px 0; }
+        .old-price { color: #85899a; text-decoration: line-through; font-size: 13px; margin-right: 7px; }
+        .product-button {
+            display: block; text-align: center; padding: 12px;
+            background: #7957ed; border-radius: 7px;
+            font-size: 13px; font-weight: bold;
+        }
+        .product-button:hover { background: #9274ff; }
+        .empty {
+            grid-column: 1 / -1; text-align: center; padding: 60px 20px;
+            background: #141929; border: 1px solid #252b40; border-radius: 12px;
+            color: #a5a9ba;
+        }
+        footer {
+            margin-top: 70px; padding: 25px; text-align: center;
+            border-top: 1px solid #252b40; color: #85899a; font-size: 13px;
+        }
+        @media(max-width: 1000px) {
+            .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media(max-width: 700px) {
+            .container { width: 92%; }
+            .layout { grid-template-columns: 1fr; }
+            .product-grid { grid-template-columns: 1fr; }
+            .topbar { flex-direction: column; }
+            .nav-links { flex-wrap: wrap; justify-content: center; }
+            .heading h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="topbar">
+    <a href="/" class="logo">OLIMPO<span>.</span></a>
+    <nav class="nav-links">
+        <a href="/">Inicio</a>
+        <a href="{% url 'catalog:product_list' %}">Catálogo</a>
+        <a href="{% url 'accounts:customer_dashboard' %}">Mi cuenta</a>
+        <a href="{% url 'accounts:logout' %}">Cerrar sesión</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="heading">
+        <small>HARDWARE · TECNOLOGÍA · GAMING</small>
+        <h1>Explora nuestro catálogo</h1>
+        <p>Encuentra los componentes y periféricos ideales para tu próximo equipo.</p>
+    </section>
+
+    <form method="GET" class="search-form">
+        <input
+            type="search"
+            name="q"
+            placeholder="Buscar productos, marcas o referencias..."
+            value="{{ search_query }}"
+        >
+        {% if selected_category_slug %}
+            <input type="hidden" name="categoria" value="{{ selected_category_slug }}">
+        {% endif %}
+        <button type="submit">BUSCAR</button>
+    </form>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <h3>Categorías</h3>
+
+            <a class="category-link {% if not selected_category_slug %}active{% endif %}"
+               href="{% url 'catalog:product_list' %}">
+                Todas las categorías
+            </a>
+
+            {% for category in categories %}
+                <a
+                    class="category-link {% if selected_category_slug == category.slug %}active{% endif %}"
+                    href="{% url 'catalog:product_list' %}?categoria={{ category.slug }}">
+                    {{ category.name }}
+                </a>
+
+                {% for subcategory in category.subcategories.all %}
+                    <a
+                        class="category-link subcategory {% if selected_category_slug == subcategory.slug %}active{% endif %}"
+                        href="{% url 'catalog:product_list' %}?categoria={{ subcategory.slug }}">
+                        ↳ {{ subcategory.name }}
+                    </a>
+                {% endfor %}
+            {% endfor %}
+        </aside>
+
+        <section>
+            <div class="results-header">
+                <h2>Productos disponibles</h2>
+                <p>Resultados de tu búsqueda</p>
+            </div>
+
+            <div class="product-grid">
+
+                {% for product in products %}
+                    <article class="product-card">
+
+                        <div class="product-image">
+                            {% if product.is_featured %}
+                                <span class="tag">DESTACADO</span>
+                            {% endif %}
+
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                            {% else %}
+                                <span class="no-image">Imagen no disponible</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="product-info">
+                            <span class="product-category">{{ product.category.name }}</span>
+
+                            <h3>{{ product.name }}</h3>
+
+                            <p class="description">
+                                {{ product.short_description|default:"Producto de tecnología disponible en OLIMPO."|truncatechars:90 }}
+                            </p>
+
+                            <div class="price">
+                                {% if product.discount_price %}
+                                    <span class="old-price">
+                                        ${{ product.price|floatformat:0 }}
+                                    </span>
+                                    ${{ product.discount_price|floatformat:0 }}
+                                {% else %}
+                                    ${{ product.price|floatformat:0 }}
+                                {% endif %}
+                                <small>COP</small>
+                            </div>
+
+                            <a
+                                class="product-button"
+                                href="{% url 'catalog:product_detail' product.slug %}">
+                                VER PRODUCTO
+                            </a>
+                        </div>
+
+                    </article>
+
+                {% empty %}
+                    <div class="empty">
+                        <h3>No encontramos productos</h3>
+                        <p style="margin-top:10px;">
+                            Prueba con otra búsqueda o selecciona una categoría diferente.
+                        </p>
+                    </div>
+                {% endfor %}
+
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<footer>
+    © 2026 OLIMPO · Tecnología para llevar tu experiencia al siguiente nivel.
+</footer>
+
+</body>
+</html>

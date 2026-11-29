@@ -1,0 +1,76 @@
+
+/* =========================================
+   OLIMPO - CONTROL DE INVENTARIO
+   ========================================= */
+
+.management-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.inventory-low {
+    border-color: #725b28;
+}
+
+.inventory-low strong {
+    color: #f0d18b;
+}
+
+.inventory-empty {
+    border-color: #713744;
+}
+
+.inventory-empty strong {
+    color: #ff8795;
+}
+
+.inventory-warning {
+    background: #3a3020;
+    color: #f0d18b;
+}
+
+.inventory-product-information {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 30px;
+    padding: 20px;
+    border: 1px solid #26354c;
+    border-radius: 10px;
+    background: #0b1321;
+}
+
+.inventory-product-information > span {
+    color: #00d5ff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.inventory-product-information h2 {
+    font-size: 20px;
+}
+
+.inventory-product-information p {
+    color: #95a4b9;
+    font-size: 12px;
+}
+
+.inventory-current-stock {
+    margin-top: 8px;
+    padding-top: 14px;
+    border-top: 1px solid #26354c;
+    color: #95a4b9;
+    font-size: 13px;
+}
+
+.inventory-current-stock strong {
+    color: #00d5ff;
+}
+
+@media (max-width: 650px) {
+
+    .management-summary {
+        grid-template-columns: 1fr;
+    }
+
+}

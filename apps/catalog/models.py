@@ -34,6 +34,15 @@ class Category(models.Model):
         blank=True,
     )
 
+    parent = models.ForeignKey(
+        "self",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="subcategories",
+        verbose_name="Categoría principal",
+    )
+
     description = models.TextField(
         blank=True,
         verbose_name="Descripción",
@@ -58,13 +67,39 @@ class Category(models.Model):
         verbose_name_plural = "Categorías"
         ordering = ["name"]
 
+    def clean(self):
+        super().clean()
+
+        if not self.parent_id:
+            return
+
+        if self.pk is not None and self.parent_id == self.pk:
+            raise ValidationError(
+                "Una categoría no puede ser su propia categoría principal."
+            )
+
+        if self.parent.parent_id is not None:
+            raise ValidationError(
+                "Solo permitimos categorías principales y subcategorías."
+            )
+
+        if self.pk is not None and self.subcategories.exists():
+            raise ValidationError(
+                "Una categoría con subcategorías no puede convertirse "
+                "en una subcategoría."
+            )
+
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = generate_unique_slug(self, self.name)
 
+        self.full_clean()
         super().save(*args, **kwargs)
 
     def __str__(self):
+        if self.parent:
+            return f"{self.parent.name} → {self.name}"
+
         return self.name
 
 
@@ -170,6 +205,7 @@ class Product(models.Model):
 
         if (
             self.discount_price is not None
+            and self.price is not None
             and self.discount_price >= self.price
         ):
             raise ValidationError({
@@ -179,12 +215,10 @@ class Product(models.Model):
             })
 
     def save(self, *args, **kwargs):
-
         if not self.slug:
             self.slug = generate_unique_slug(self, self.name)
 
         self.full_clean()
-
         super().save(*args, **kwargs)
 
     @property

@@ -1,0 +1,83 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Catálogo | OLIMPO{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/catalog.css' %}">
+    <link rel="stylesheet" href="{% static 'css/category-menu.css' %}">
+
+</head>
+
+<body class="catalog-page">
+
+    <header class="store-header">
+
+        <a href="{% url 'core:home' %}" class="store-brand">
+
+            <span class="brand-symbol">O</span>
+
+            <span class="brand-name">
+                <strong>OLIMPO</strong>
+                <small>HARDWARE STORE</small>
+            </span>
+
+        </a>
+
+
+        <nav class="store-nav">
+
+            <a href="{% url 'core:home' %}">Inicio</a>
+
+            <a href="{% url 'catalog:product_list' %}">
+                Catálogo
+            </a>
+
+        </nav>
+
+
+        <div class="store-user">
+
+            <span>
+                Hola, {{ request.user.first_name|default:request.user.username }}
+            </span>
+
+            <form method="post" action="{% url 'accounts:logout' %}">
+
+                {% csrf_token %}
+
+                <button type="submit" class="logout-link">
+                    Cerrar sesión
+                </button>
+
+            </form>
+
+        </div>
+
+    </header>
+
+
+    <main class="store-main">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <footer class="store-footer">
+
+        <p>© 2026 OLIMPO HARDWARE STORE</p>
+
+        <span>Tecnología para llegar más lejos.</span>
+
+    </footer>
+
+</body>
+</html>

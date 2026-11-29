@@ -1,0 +1,199 @@
+
+{% extends "catalog/management/base_management.html" %}
+
+{% block title %}Inventario | OLIMPO{% endblock %}
+
+{% block content %}
+
+<section class="management-heading">
+
+    <div>
+        <span class="management-eyebrow">ADMINISTRACIÓN / EXISTENCIAS</span>
+        <h1>Control de inventario</h1>
+        <p>Consulta las existencias y controla las cantidades de hardware.</p>
+    </div>
+
+    <a
+        href="{% url 'catalog:employee_product_list' %}"
+        class="management-secondary-button"
+    >
+        VER PRODUCTOS
+    </a>
+
+</section>
+
+
+<section class="management-summary">
+
+    <div class="summary-card">
+        <span>Productos registrados</span>
+        <strong>{{ total_products }}</strong>
+    </div>
+
+    <div class="summary-card inventory-low">
+        <span>Productos con pocas existencias</span>
+        <strong>{{ low_stock_count }}</strong>
+    </div>
+
+    <div class="summary-card inventory-empty">
+        <span>Productos agotados</span>
+        <strong>{{ out_of_stock_count }}</strong>
+    </div>
+
+</section>
+
+
+<section class="management-panel">
+
+    <div class="management-panel-heading">
+        <div>
+            <h2>Existencias de productos</h2>
+            <p>Consulta y actualiza las cantidades disponibles.</p>
+        </div>
+    </div>
+
+
+    <form method="get" class="management-search">
+
+        <input
+            type="search"
+            name="q"
+            value="{{ search_query }}"
+            placeholder="Buscar por producto, marca, SKU o categoría..."
+            aria-label="Buscar en inventario"
+        >
+
+        <button
+            type="submit"
+            class="management-secondary-button"
+        >
+            BUSCAR
+        </button>
+
+        {% if search_query %}
+            <a
+                href="{% url 'catalog:inventory_list' %}"
+                class="management-clear-button"
+            >
+                Limpiar
+            </a>
+        {% endif %}
+
+    </form>
+
+
+    {% if products %}
+
+        <div class="management-table-wrapper">
+
+            <table class="management-table">
+
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>SKU</th>
+                        <th>Categoría</th>
+                        <th>Existencias</th>
+                        <th>Estado</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for product in products %}
+
+                        <tr>
+
+                            <td>
+                                <div class="management-product">
+
+                                    {% if product.image %}
+                                        <img
+                                            src="{{ product.image.url }}"
+                                            alt="{{ product.name }}"
+                                        >
+                                    {% else %}
+                                        <div class="management-product-placeholder">
+                                            O
+                                        </div>
+                                    {% endif %}
+
+                                    <div>
+                                        <strong>{{ product.name }}</strong>
+                                        <small>{{ product.brand }}</small>
+                                    </div>
+
+                                </div>
+                            </td>
+
+                            <td>{{ product.sku }}</td>
+
+                            <td>{{ product.category.name }}</td>
+
+                            <td>
+                                <strong>{{ product.stock }}</strong>
+                                <small>unidades</small>
+                            </td>
+
+                            <td>
+
+                                {% if product.stock == 0 %}
+                                    <span class="management-status draft">
+                                        Agotado
+                                    </span>
+
+                                {% elif product.stock <= 5 %}
+                                    <span class="management-status inventory-warning">
+                                        Pocas existencias
+                                    </span>
+
+                                {% else %}
+                                    <span class="management-status published">
+                                        Disponible
+                                    </span>
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                <a
+                                    href="{% url 'catalog:inventory_stock_update' product.pk %}"
+                                    class="action-edit"
+                                >
+                                    Ajustar existencias
+                                </a>
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <div class="management-empty">
+
+            <h3>No hay productos registrados</h3>
+
+            <p>
+                Registra productos para comenzar a administrar
+                sus existencias.
+            </p>
+
+            <a href="{% url 'catalog:employee_product_create' %}">
+                Registrar producto
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

@@ -5,38 +5,315 @@
 
 {% block content %}
 
+<style>
+    .portal-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin: 28px 0;
+    }
+
+    .portal-actions .portal-item {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        padding: 22px;
+        border: 1px solid #28283a;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #0c0d17, #11101e);
+        color: #f4f3fa;
+        text-decoration: none;
+        overflow: hidden;
+        transition:
+            transform 0.28s ease,
+            border-color 0.28s ease,
+            box-shadow 0.28s ease,
+            background 0.28s ease;
+        animation: portalAppear 0.65s ease both;
+    }
+
+    .portal-actions .portal-item:nth-child(1) { animation-delay: .08s; }
+    .portal-actions .portal-item:nth-child(2) { animation-delay: .16s; }
+    .portal-actions .portal-item:nth-child(3) { animation-delay: .24s; }
+    .portal-actions .portal-item:nth-child(4) { animation-delay: .32s; }
+    .portal-actions .portal-item:nth-child(5) { animation-delay: .40s; }
+
+    .portal-actions .portal-item::before {
+        content: "";
+        position: absolute;
+        top: -70%;
+        left: -45%;
+        width: 75%;
+        height: 220%;
+        background: linear-gradient(
+            110deg,
+            transparent,
+            rgba(145, 105, 255, .08),
+            transparent
+        );
+        transform: rotate(20deg);
+        opacity: 0;
+        transition: opacity .3s ease, left .5s ease;
+        pointer-events: none;
+    }
+
+    .portal-actions a.portal-item:hover {
+        transform: translateY(-5px) scale(1.025);
+        border-color: #9064ff;
+        background: linear-gradient(135deg, #151326, #181329);
+        box-shadow:
+            0 12px 30px rgba(93, 53, 190, .20),
+            0 0 15px rgba(145, 105, 255, .12);
+    }
+
+    .portal-actions a.portal-item:hover::before {
+        opacity: 1;
+        left: 90%;
+    }
+
+    .portal-item strong {
+        position: relative;
+        z-index: 1;
+        font-size: 17px;
+        transition: color .25s ease;
+    }
+
+    .portal-actions a.portal-item:hover strong {
+        color: #b99aff;
+    }
+
+    .portal-item span {
+        position: relative;
+        z-index: 1;
+        color: #a9a8ba;
+        font-size: 13px;
+        line-height: 1.65;
+    }
+
+    .portal-cta {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 8px;
+        color: #ad91ff !important;
+        font-size: 12px !important;
+        font-weight: 800;
+        letter-spacing: .5px;
+    }
+
+    .portal-cta::after {
+        content: "→";
+        font-size: 22px;
+        transition: transform .25s ease;
+    }
+
+    .portal-actions a.portal-item:hover .portal-cta::after {
+        transform: translateX(7px);
+    }
+
+    .portal-item-static {
+        background: #0c0d15 !important;
+        border-style: dashed !important;
+        opacity: .85;
+        cursor: default;
+    }
+
+    .admin-access {
+        display: inline-block;
+        margin: 8px 0 22px;
+    }
+
+    @keyframes portalAppear {
+        from {
+            opacity: 0;
+            transform: translateY(18px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .portal-actions .portal-item {
+            animation: none;
+            transition: none;
+        }
+    }
+
+    @media (hover: none) {
+        .portal-actions a.portal-item:hover {
+            transform: none;
+        }
+    }
+</style>
+
+
 <div class="auth-heading">
+
     <span class="section-kicker">SISTEMA INTERNO OLIMPO</span>
+
     <h1>PORTAL DEL <span>EQUIPO.</span></h1>
-    <p>Bienvenido, {{ request.user.first_name|default:request.user.username }}.</p>
+
+    <p>
+        Bienvenido,
+        {{ request.user.first_name|default:request.user.username }}.
+    </p>
+
 </div>
+
 
 <div class="portal-actions">
-    <div class="portal-item">
+
+    <!-- CARGO DEL EMPLEADO -->
+
+    <div class="portal-item portal-item-static">
+
         <strong>Tu cargo</strong>
-        <span>{{ request.user.get_employee_role_display }}</span>
+
+        <span>
+            {{ request.user.get_employee_role_display }}
+        </span>
+
     </div>
 
-    <div class="portal-item">
-        <strong>Gestión administrativa</strong>
-        <span>Inventario, productos, pedidos y ventas se habilitarán en sus módulos correspondientes.</span>
-    </div>
 
-    <div class="portal-item">
-        <strong>Personal</strong>
-        <span>Acceso a las herramientas autorizadas para tu cargo.</span>
-    </div>
+    <!-- PEDIDOS -->
+
+    <a
+        href="{% url 'orders:employee_order_list' %}"
+        class="portal-item"
+    >
+
+        <strong>Gestión de pedidos</strong>
+
+        <span>
+            Consulta las compras de los clientes,
+            revisa los detalles y actualiza los estados
+            según los permisos de tu cargo.
+        </span>
+
+        <span class="portal-cta">
+            ABRIR GESTIÓN DE PEDIDOS
+        </span>
+
+    </a>
+
+
+    {% if request.user.is_superuser or request.user.employee_role == "manager" or request.user.employee_role == "administrator" %}
+
+        <!-- PRODUCTOS -->
+
+        <a
+            href="{% url 'catalog:employee_product_list' %}"
+            class="portal-item"
+        >
+
+            <strong>Gestión de productos</strong>
+
+            <span>
+                Registra, consulta, modifica y administra
+                los productos de OLIMPO.
+            </span>
+
+            <span class="portal-cta">
+                ADMINISTRAR PRODUCTOS
+            </span>
+
+        </a>
+
+
+        <!-- CATEGORÍAS -->
+
+        <a
+            href="{% url 'catalog:employee_category_list' %}"
+            class="portal-item"
+        >
+
+            <strong>Gestión de categorías</strong>
+
+            <span>
+                Organiza las categorías y subcategorías
+                del catálogo de hardware.
+            </span>
+
+            <span class="portal-cta">
+                ADMINISTRAR CATEGORÍAS
+            </span>
+
+        </a>
+
+
+        <!-- INVENTARIO -->
+
+        <a
+            href="{% url 'catalog:inventory_list' %}"
+            class="portal-item"
+        >
+
+            <strong>Control de inventario</strong>
+
+            <span>
+                Consulta existencias, identifica productos
+                con pocas unidades y actualiza el inventario.
+            </span>
+
+            <span class="portal-cta">
+                ABRIR INVENTARIO
+            </span>
+
+        </a>
+
+
+        <!-- PERSONAL -->
+
+        <a
+            href="{% url 'accounts:employee_list' %}"
+            class="portal-item"
+        >
+
+            <strong>Gestión de personal</strong>
+
+            <span>
+                Registra empleados, administra sus cargos
+                y controla el estado de sus cuentas.
+            </span>
+
+            <span class="portal-cta">
+                ADMINISTRAR PERSONAL
+            </span>
+
+        </a>
+
+    {% endif %}
+
 </div>
 
+
 {% if request.user.is_superuser %}
-    <a href="/admin/" class="auth-admin-link">ABRIR ADMINISTRACIÓN DJANGO</a>
+
+    <a
+        href="/admin/"
+        class="auth-admin-link admin-access"
+    >
+        ABRIR ADMINISTRACIÓN DJANGO
+    </a>
+
 {% endif %}
 
+
 <form method="post" action="{% url 'accounts:logout' %}">
+
     {% csrf_token %}
+
     <button type="submit" class="auth-submit logout-button">
         CERRAR SESIÓN
     </button>
+
 </form>
 
 {% endblock %}

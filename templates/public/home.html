@@ -12,126 +12,668 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{% static 'css/main.css' %}">
 
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
     <script src="{% static 'js/main.js' %}" defer></script>
+
+    <style>
+        /* Normalización del botón de cierre de sesión */
+        .access-logout-form {
+            width: 100%;
+            margin: 0;
+        }
+
+        .access-logout-button {
+            width: 100%;
+            border: 0;
+            background: transparent;
+            font-family: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .access-logout-button:hover {
+            background: rgba(145, 105, 255, 0.08);
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- PANTALLA DE INTRODUCCIÓN -->
+    <!-- =========================================
+         PANTALLA DE INTRODUCCIÓN
+    ========================================== -->
+
     <div class="splash-screen" id="splash">
+
         <div class="splash-content">
+
             <div class="brand-symbol splash-symbol">O</div>
+
             <h1>OLIMPO</h1>
+
             <p>HARDWARE <span>&</span> TECHNOLOGY</p>
+
             <div class="splash-loader"></div>
+
         </div>
+
     </div>
 
-    <!-- BARRA INFORMATIVA -->
+
+    <!-- =========================================
+         BARRA INFORMATIVA
+    ========================================== -->
+
     <div class="announcement">
+
         <span class="announcement-dot"></span>
+
         TECNOLOGÍA PARA QUIENES BUSCAN MÁS.
-        <span class="announcement-extra">OLIMPO HARDWARE STORE</span>
+
+        <span class="announcement-extra">
+            OLIMPO HARDWARE STORE
+        </span>
+
     </div>
 
-    <!-- NAVEGACIÓN PRINCIPAL -->
+
+    <!-- =========================================
+         NAVEGACIÓN PRINCIPAL
+    ========================================== -->
+
     <header class="main-header">
 
         <a href="{% url 'core:home' %}" class="brand">
+
             <div class="brand-symbol">O</div>
+
             <div class="brand-text">
                 <strong>OLIMPO</strong>
                 <span>HARDWARE STORE</span>
             </div>
+
         </a>
 
-        <nav class="main-nav" id="mainNav">
-            <a href="#inicio" class="active">Inicio</a>
-            <a href="#categorias">Categorías</a>
-            <a href="#ofertas">Ofertas</a>
-            <a href="#novedades">Novedades</a>
-        </nav>
+
+        <!-- NAVEGACIÓN PARA VISITANTES -->
+
+        {% if not request.user.is_authenticated %}
+
+            <nav class="main-nav" id="mainNav">
+
+                <a href="#inicio" class="active">Inicio</a>
+
+                <a href="#categorias">Categorías</a>
+
+                <a href="#ofertas">Ofertas</a>
+
+                <a href="#novedades">Novedades</a>
+
+            </nav>
+
+
+        <!-- NAVEGACIÓN PARA CLIENTES -->
+
+        {% elif request.user.is_customer %}
+
+            <nav class="main-nav" id="mainNav">
+
+                <a href="#inicio" class="active">Inicio</a>
+
+                <a href="{% url 'catalog:product_list' %}">
+                    Catálogo
+                </a>
+
+                <a href="{% url 'orders:cart' %}">
+                    Mi carrito
+                </a>
+
+                <a href="{% url 'orders:order_history' %}">
+                    Mis pedidos
+                </a>
+
+                <a href="#ofertas">Ofertas</a>
+
+            </nav>
+
+
+        <!-- NAVEGACIÓN PARA EMPLEADOS -->
+
+        {% elif request.user.is_employee %}
+
+            <nav class="main-nav" id="mainNav">
+
+                <a href="#inicio" class="active">Inicio</a>
+
+                <a href="{% url 'accounts:employee_dashboard' %}">
+                    Portal del equipo
+                </a>
+
+                <a href="{% url 'orders:employee_order_list' %}">
+                    Gestión de pedidos
+                </a>
+
+                {% if request.user.is_superuser or request.user.employee_role == "manager" or request.user.employee_role == "administrator" %}
+
+                    <a href="{% url 'catalog:employee_product_list' %}">
+                        Productos
+                    </a>
+
+                {% endif %}
+
+            </nav>
+
+        {% endif %}
+
+
+        <!-- ACCIONES DEL ENCABEZADO -->
 
         <div class="header-actions">
 
-            <button class="icon-button" id="searchButton" aria-label="Buscar">
+            <button
+                class="icon-button"
+                id="searchButton"
+                aria-label="Buscar"
+                type="button"
+            >
                 <i data-lucide="search"></i>
             </button>
 
-            <!-- MENÚ FLOTANTE DE ACCESO -->
-            <div class="access-container">
 
-                <button
-                    class="access-button"
-                    id="accessButton"
-                    aria-expanded="false"
-                    aria-controls="accessMenu"
-                >
-                    <i data-lucide="user-round"></i>
-                    <span>Acceder</span>
-                    <i data-lucide="chevron-down" class="chevron"></i>
-                </button>
+            <!-- =================================
+                 MENÚ PARA VISITANTES
+            ================================== -->
 
-                <div class="access-menu" id="accessMenu">
+            {% if not request.user.is_authenticated %}
 
-                    <span class="menu-eyebrow">TU EXPERIENCIA OLIMPO</span>
+                <div class="access-container">
 
-                    <!-- ACCESO REAL DE CLIENTES -->
-                    <a
-                        href="{% url 'accounts:customer_login' %}"
-                        class="access-option"
+                    <button
+                        class="access-button"
+                        id="accessButton"
+                        aria-expanded="false"
+                        aria-controls="accessMenu"
+                        type="button"
                     >
-                        <span class="option-icon">
-                            <i data-lucide="user-round"></i>
+
+                        <i data-lucide="user-round"></i>
+
+                        <span>Acceder</span>
+
+                        <i data-lucide="chevron-down" class="chevron"></i>
+
+                    </button>
+
+
+                    <div class="access-menu" id="accessMenu">
+
+                        <span class="menu-eyebrow">
+                            TU EXPERIENCIA OLIMPO
                         </span>
 
-                        <span>
-                            <strong>Portal de clientes</strong>
-                            <small>Compras y cuenta personal</small>
-                        </span>
 
-                        <i data-lucide="arrow-up-right"></i>
-                    </a>
+                        <a
+                            href="{% url 'accounts:customer_login' %}"
+                            class="access-option"
+                        >
 
-                    <!-- ACCESO REAL DE EMPLEADOS -->
-                    <a
-                        href="{% url 'accounts:employee_login' %}"
-                        class="access-option"
-                    >
-                        <span class="option-icon employee-icon">
-                            <i data-lucide="shield-check"></i>
-                        </span>
+                            <span class="option-icon">
+                                <i data-lucide="user-round"></i>
+                            </span>
 
-                        <span>
-                            <strong>Portal de empleados</strong>
-                            <small>Acceso interno de OLIMPO</small>
-                        </span>
+                            <span>
+                                <strong>Portal de clientes</strong>
+                                <small>Compras y cuenta personal</small>
+                            </span>
 
-                        <i data-lucide="arrow-up-right"></i>
-                    </a>
+                            <i data-lucide="arrow-up-right"></i>
+
+                        </a>
+
+
+                        <a
+                            href="{% url 'accounts:customer_register' %}"
+                            class="access-option"
+                        >
+
+                            <span class="option-icon">
+                                <i data-lucide="user-plus"></i>
+                            </span>
+
+                            <span>
+                                <strong>Crear una cuenta</strong>
+                                <small>Únete a la comunidad OLIMPO</small>
+                            </span>
+
+                            <i data-lucide="arrow-up-right"></i>
+
+                        </a>
+
+
+                        <a
+                            href="{% url 'accounts:employee_login' %}"
+                            class="access-option"
+                        >
+
+                            <span class="option-icon employee-icon">
+                                <i data-lucide="shield-check"></i>
+                            </span>
+
+                            <span>
+                                <strong>Portal de empleados</strong>
+                                <small>Acceso interno de OLIMPO</small>
+                            </span>
+
+                            <i data-lucide="arrow-up-right"></i>
+
+                        </a>
+
+                    </div>
 
                 </div>
-            </div>
+
+
+            <!-- =================================
+                 MENÚ PARA CLIENTES AUTENTICADOS
+            ================================== -->
+
+            {% elif request.user.is_customer %}
+
+                <div class="access-container">
+
+                    <button
+                        class="access-button"
+                        id="accessButton"
+                        aria-expanded="false"
+                        aria-controls="accessMenu"
+                        type="button"
+                    >
+
+                        <i data-lucide="user-round-check"></i>
+
+                        <span>Mi cuenta</span>
+
+                        <i data-lucide="chevron-down" class="chevron"></i>
+
+                    </button>
+
+
+                    <div class="access-menu" id="accessMenu">
+
+                        <span class="menu-eyebrow">
+                            HOLA,
+                            {{ request.user.first_name|default:request.user.username|upper }}
+                        </span>
+
+
+                        <a
+                            href="{% url 'accounts:customer_dashboard' %}"
+                            class="access-option"
+                        >
+
+                            <span class="option-icon">
+                                <i data-lucide="layout-dashboard"></i>
+                            </span>
+
+                            <span>
+                                <strong>Mi portal</strong>
+                                <small>Mi espacio personal</small>
+                            </span>
+
+                            <i data-lucide="arrow-up-right"></i>
+
+                        </a>
+
+
+                        <a
+                            href="{% url 'catalog:product_list' %}"
+                            class="access-option"
+                        >
+
+                            <span class="option-icon">
+                                <i data-lucide="monitor"></i>
+                            </span>
+
+                            <span>
+                                <strong>Mi catálogo</strong>
+                                <small>Explorar componentes</small>
+                            </span>
+
+                            <i data-lucide="arrow-up-right"></i>
+
+                        </a>
+
+
+                        <a
+                            href="{% url 'orders:cart' %}"
+                            class="access-option"
+                        >
+
+                            <span class="option-icon">
+                                <i data-lucide="shopping-cart"></i>
+                            </span>
+
+                            <span>
+                                <strong>Mi carrito</strong>
+                                <small>Revisar mi compra</small>
+                            </span>
+
+                            <i data-lucide="arrow-up-right"></i>
+
+                        </a>
+
+
+                        <a
+                            href="{% url 'orders:order_history' %}"
+                            class="access-option"
+                        >
+
+                            <span class="option-icon">
+                                <i data-lucide="package-check"></i>
+                            </span>
+
+                            <span>
+                                <strong>Mis pedidos</strong>
+                                <small>Historial de compras</small>
+                            </span>
+
+                            <i data-lucide="arrow-up-right"></i>
+
+                        </a>
+
+
+                        <a
+                            href="{% url 'accounts:customer_profile' %}"
+                            class="access-option"
+                        >
+
+                            <span class="option-icon">
+                                <i data-lucide="user-cog"></i>
+                            </span>
+
+                            <span>
+                                <strong>Mi perfil</strong>
+                                <small>Mis datos personales</small>
+                            </span>
+
+                            <i data-lucide="arrow-up-right"></i>
+
+                        </a>
+
+
+                        <form
+                            method="POST"
+                            action="{% url 'accounts:logout' %}"
+                            class="access-logout-form"
+                        >
+
+                            {% csrf_token %}
+
+                            <button
+                                type="submit"
+                                class="access-option access-logout-button"
+                            >
+
+                                <span class="option-icon">
+                                    <i data-lucide="log-out"></i>
+                                </span>
+
+                                <span>
+                                    <strong>Cerrar sesión</strong>
+                                    <small>Salir de tu cuenta</small>
+                                </span>
+
+                                <i data-lucide="arrow-up-right"></i>
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+
+            <!-- =================================
+                 MENÚ PARA EMPLEADOS AUTENTICADOS
+            ================================== -->
+
+            {% elif request.user.is_employee %}
+
+                <div class="access-container">
+
+                    <button
+                        class="access-button"
+                        id="accessButton"
+                        aria-expanded="false"
+                        aria-controls="accessMenu"
+                        type="button"
+                    >
+
+                        <i data-lucide="shield-check"></i>
+
+                        <span>Mi equipo</span>
+
+                        <i data-lucide="chevron-down" class="chevron"></i>
+
+                    </button>
+
+
+                    <div class="access-menu" id="accessMenu">
+
+                        <span class="menu-eyebrow">
+                            PORTAL INTERNO OLIMPO
+                        </span>
+
+
+                        <a
+                            href="{% url 'accounts:employee_dashboard' %}"
+                            class="access-option"
+                        >
+
+                            <span class="option-icon employee-icon">
+                                <i data-lucide="layout-dashboard"></i>
+                            </span>
+
+                            <span>
+                                <strong>Portal del equipo</strong>
+                                <small>
+                                    {{ request.user.get_employee_role_display }}
+                                </small>
+                            </span>
+
+                            <i data-lucide="arrow-up-right"></i>
+
+                        </a>
+
+
+                        <a
+                            href="{% url 'orders:employee_order_list' %}"
+                            class="access-option"
+                        >
+
+                            <span class="option-icon">
+                                <i data-lucide="shopping-bag"></i>
+                            </span>
+
+                            <span>
+                                <strong>Gestión de pedidos</strong>
+                                <small>Consultar compras</small>
+                            </span>
+
+                            <i data-lucide="arrow-up-right"></i>
+
+                        </a>
+
+
+                        {% if request.user.is_superuser or request.user.employee_role == "manager" or request.user.employee_role == "administrator" %}
+
+
+                            <a
+                                href="{% url 'catalog:employee_product_list' %}"
+                                class="access-option"
+                            >
+
+                                <span class="option-icon">
+                                    <i data-lucide="package"></i>
+                                </span>
+
+                                <span>
+                                    <strong>Productos</strong>
+                                    <small>Administrar catálogo</small>
+                                </span>
+
+                                <i data-lucide="arrow-up-right"></i>
+
+                            </a>
+
+
+                            <a
+                                href="{% url 'catalog:employee_category_list' %}"
+                                class="access-option"
+                            >
+
+                                <span class="option-icon">
+                                    <i data-lucide="tags"></i>
+                                </span>
+
+                                <span>
+                                    <strong>Categorías</strong>
+                                    <small>Administrar categorías</small>
+                                </span>
+
+                                <i data-lucide="arrow-up-right"></i>
+
+                            </a>
+
+
+                            <a
+                                href="{% url 'catalog:inventory_list' %}"
+                                class="access-option"
+                            >
+
+                                <span class="option-icon">
+                                    <i data-lucide="boxes"></i>
+                                </span>
+
+                                <span>
+                                    <strong>Inventario</strong>
+                                    <small>Control de existencias</small>
+                                </span>
+
+                                <i data-lucide="arrow-up-right"></i>
+
+                            </a>
+
+
+                            <a
+                                href="{% url 'accounts:employee_list' %}"
+                                class="access-option"
+                            >
+
+                                <span class="option-icon">
+                                    <i data-lucide="users"></i>
+                                </span>
+
+                                <span>
+                                    <strong>Personal</strong>
+                                    <small>Administrar empleados</small>
+                                </span>
+
+                                <i data-lucide="arrow-up-right"></i>
+
+                            </a>
+
+
+                        {% endif %}
+
+
+                        {% if request.user.is_superuser %}
+
+                            <a href="/admin/" class="access-option">
+
+                                <span class="option-icon">
+                                    <i data-lucide="settings"></i>
+                                </span>
+
+                                <span>
+                                    <strong>Administración Django</strong>
+                                    <small>Administración avanzada</small>
+                                </span>
+
+                                <i data-lucide="arrow-up-right"></i>
+
+                            </a>
+
+                        {% endif %}
+
+
+                        <form
+                            method="POST"
+                            action="{% url 'accounts:logout' %}"
+                            class="access-logout-form"
+                        >
+
+                            {% csrf_token %}
+
+                            <button
+                                type="submit"
+                                class="access-option access-logout-button"
+                            >
+
+                                <span class="option-icon">
+                                    <i data-lucide="log-out"></i>
+                                </span>
+
+                                <span>
+                                    <strong>Cerrar sesión</strong>
+                                    <small>Salir del sistema interno</small>
+                                </span>
+
+                                <i data-lucide="arrow-up-right"></i>
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- MENÚ MÓVIL -->
 
             <button
                 class="mobile-menu-button"
                 id="mobileMenuButton"
                 aria-label="Abrir navegación"
+                type="button"
             >
                 <i data-lucide="menu"></i>
             </button>
 
         </div>
+
     </header>
+
+
+
+    <!-- =========================================
+         CONTENIDO PRINCIPAL
+    ========================================== -->
 
     <main>
 
+
         <!-- HERO PRINCIPAL -->
+
         <section class="hero" id="inicio">
 
             <img
@@ -143,6 +685,7 @@
 
             <div class="hero-overlay"></div>
 
+
             <div class="hero-content">
 
                 <div class="eyebrow">
@@ -150,11 +693,13 @@
                     EL SIGUIENTE NIVEL COMIENZA AQUÍ
                 </div>
 
+
                 <h1>
                     BUILT FOR<br>
                     <span>POWER.</span><br>
                     MADE FOR YOU.
                 </h1>
+
 
                 <p>
                     Componentes, rendimiento y tecnología.
@@ -162,12 +707,45 @@
                     a la altura de tus ambiciones.
                 </p>
 
+
                 <div class="hero-actions">
 
-                    <a href="#categorias" class="primary-button">
-                        DESCUBRIR OLIMPO
-                        <i data-lucide="arrow-up-right"></i>
-                    </a>
+                    {% if request.user.is_authenticated %}
+
+                        {% if request.user.is_customer %}
+
+                            <a
+                                href="{% url 'catalog:product_list' %}"
+                                class="primary-button"
+                            >
+                                EXPLORAR CATÁLOGO
+                                <i data-lucide="arrow-up-right"></i>
+                            </a>
+
+                        {% elif request.user.is_employee %}
+
+                            <a
+                                href="{% url 'accounts:employee_dashboard' %}"
+                                class="primary-button"
+                            >
+                                IR AL PORTAL
+                                <i data-lucide="arrow-up-right"></i>
+                            </a>
+
+                        {% endif %}
+
+                    {% else %}
+
+                        <a
+                            href="{% url 'accounts:customer_login' %}"
+                            class="primary-button"
+                        >
+                            DESCUBRIR OLIMPO
+                            <i data-lucide="arrow-up-right"></i>
+                        </a>
+
+                    {% endif %}
+
 
                     <a href="#ofertas" class="secondary-button">
                         VER OFERTAS
@@ -175,68 +753,117 @@
 
                 </div>
 
+
                 <div class="hero-caption">
+
                     <span class="caption-line"></span>
+
                     HARDWARE WITHOUT LIMITS
+
                 </div>
 
             </div>
 
+
             <div class="hero-index">
+
                 <strong>01</strong>
+
                 <span>/</span>
+
                 <span>03</span>
+
             </div>
+
 
             <div class="hero-glow"></div>
 
         </section>
 
-        <!-- VENTAJAS -->
+
+
+        <!-- =========================================
+             VENTAJAS
+        ========================================== -->
+
         <section class="benefits">
 
             <div class="benefit">
+
                 <i data-lucide="zap"></i>
+
                 <div>
                     <strong>ALTO RENDIMIENTO</strong>
                     <small>Componentes seleccionados</small>
                 </div>
+
             </div>
 
+
             <div class="benefit">
+
                 <i data-lucide="shield-check"></i>
+
                 <div>
                     <strong>COMPRA SEGURA</strong>
                     <small>Experiencia transparente</small>
                 </div>
+
             </div>
 
+
             <div class="benefit">
+
                 <i data-lucide="headphones"></i>
+
                 <div>
                     <strong>ASESORÍA TECNOLÓGICA</strong>
                     <small>Te ayudamos a elegir</small>
                 </div>
+
             </div>
 
         </section>
 
-        <!-- CATEGORÍAS -->
-        <section class="section categories-section" id="categorias">
+
+
+        <!-- =========================================
+             CATEGORÍAS
+        ========================================== -->
+
+        <section
+            class="section categories-section"
+            id="categorias"
+        >
 
             <div class="section-heading">
+
                 <div>
-                    <span class="section-kicker">EXPLORA EL UNIVERSO OLIMPO</span>
-                    <h2>ENCUENTRA TU <span>POTENCIA.</span></h2>
+
+                    <span class="section-kicker">
+                        EXPLORA EL UNIVERSO OLIMPO
+                    </span>
+
+                    <h2>
+                        ENCUENTRA TU <span>POTENCIA.</span>
+                    </h2>
+
                 </div>
+
 
                 <p>
                     El hardware adecuado puede cambiarlo todo.
                     Explora el universo de componentes.
                 </p>
+
             </div>
 
+
+
             <div class="category-grid">
+
+
+                <!-- TARJETAS GRÁFICAS -->
 
                 <article class="category-card category-large">
 
@@ -248,18 +875,53 @@
 
                     <div class="category-shade"></div>
 
+
                     <div class="category-content">
+
                         <span>01 / GRÁFICOS</span>
-                        <h3>TARJETAS<br>GRÁFICAS</h3>
+
+                        <h3>
+                            TARJETAS<br>
+                            GRÁFICAS
+                        </h3>
+
                         <p>Potencia visual sin límites.</p>
 
-                        <a href="#" data-message="Inicia sesión como cliente para acceder al catálogo completo.">
-                            EXPLORAR
-                            <i data-lucide="arrow-up-right"></i>
-                        </a>
+
+                        {% if request.user.is_authenticated %}
+
+                            {% if request.user.is_customer %}
+
+                                <a href="{% url 'catalog:product_list' %}">
+                                    EXPLORAR
+                                    <i data-lucide="arrow-up-right"></i>
+                                </a>
+
+                            {% else %}
+
+                                <a href="{% url 'accounts:employee_dashboard' %}">
+                                    IR AL PORTAL
+                                    <i data-lucide="arrow-up-right"></i>
+                                </a>
+
+                            {% endif %}
+
+                        {% else %}
+
+                            <a href="{% url 'accounts:customer_login' %}">
+                                INICIAR SESIÓN
+                                <i data-lucide="arrow-up-right"></i>
+                            </a>
+
+                        {% endif %}
+
                     </div>
 
                 </article>
+
+
+
+                <!-- PROCESADORES -->
 
                 <article class="category-card">
 
@@ -271,18 +933,50 @@
 
                     <div class="category-shade"></div>
 
+
                     <div class="category-content">
+
                         <span>02 / PROCESAMIENTO</span>
+
                         <h3>PROCESADORES</h3>
+
                         <p>El núcleo de tu próximo equipo.</p>
 
-                        <a href="#" data-message="Inicia sesión como cliente para acceder al catálogo completo.">
-                            EXPLORAR
-                            <i data-lucide="arrow-up-right"></i>
-                        </a>
+
+                        {% if request.user.is_authenticated %}
+
+                            {% if request.user.is_customer %}
+
+                                <a href="{% url 'catalog:product_list' %}">
+                                    EXPLORAR
+                                    <i data-lucide="arrow-up-right"></i>
+                                </a>
+
+                            {% else %}
+
+                                <a href="{% url 'accounts:employee_dashboard' %}">
+                                    IR AL PORTAL
+                                    <i data-lucide="arrow-up-right"></i>
+                                </a>
+
+                            {% endif %}
+
+                        {% else %}
+
+                            <a href="{% url 'accounts:customer_login' %}">
+                                INICIAR SESIÓN
+                                <i data-lucide="arrow-up-right"></i>
+                            </a>
+
+                        {% endif %}
+
                     </div>
 
                 </article>
+
+
+
+                <!-- PLACAS BASE -->
 
                 <article class="category-card">
 
@@ -294,18 +988,50 @@
 
                     <div class="category-shade"></div>
 
+
                     <div class="category-content">
+
                         <span>03 / COMPONENTES</span>
+
                         <h3>PLACAS BASE</h3>
+
                         <p>La conexión de todo tu sistema.</p>
 
-                        <a href="#" data-message="Inicia sesión como cliente para acceder al catálogo completo.">
-                            EXPLORAR
-                            <i data-lucide="arrow-up-right"></i>
-                        </a>
+
+                        {% if request.user.is_authenticated %}
+
+                            {% if request.user.is_customer %}
+
+                                <a href="{% url 'catalog:product_list' %}">
+                                    EXPLORAR
+                                    <i data-lucide="arrow-up-right"></i>
+                                </a>
+
+                            {% else %}
+
+                                <a href="{% url 'accounts:employee_dashboard' %}">
+                                    IR AL PORTAL
+                                    <i data-lucide="arrow-up-right"></i>
+                                </a>
+
+                            {% endif %}
+
+                        {% else %}
+
+                            <a href="{% url 'accounts:customer_login' %}">
+                                INICIAR SESIÓN
+                                <i data-lucide="arrow-up-right"></i>
+                            </a>
+
+                        {% endif %}
+
                     </div>
 
                 </article>
+
+
+
+                <!-- PERIFÉRICOS -->
 
                 <article class="category-card">
 
@@ -317,42 +1043,98 @@
 
                     <div class="category-shade"></div>
 
+
                     <div class="category-content">
+
                         <span>04 / PERIFÉRICOS</span>
+
                         <h3>GAMING GEAR</h3>
+
                         <p>Tu espacio, tus reglas.</p>
 
-                        <a href="#" data-message="Inicia sesión como cliente para acceder al catálogo completo.">
-                            EXPLORAR
-                            <i data-lucide="arrow-up-right"></i>
-                        </a>
+
+                        {% if request.user.is_authenticated %}
+
+                            {% if request.user.is_customer %}
+
+                                <a href="{% url 'catalog:product_list' %}">
+                                    EXPLORAR
+                                    <i data-lucide="arrow-up-right"></i>
+                                </a>
+
+                            {% else %}
+
+                                <a href="{% url 'accounts:employee_dashboard' %}">
+                                    IR AL PORTAL
+                                    <i data-lucide="arrow-up-right"></i>
+                                </a>
+
+                            {% endif %}
+
+                        {% else %}
+
+                            <a href="{% url 'accounts:customer_login' %}">
+                                INICIAR SESIÓN
+                                <i data-lucide="arrow-up-right"></i>
+                            </a>
+
+                        {% endif %}
+
                     </div>
 
                 </article>
 
+
             </div>
+
         </section>
 
-        <!-- OFERTAS -->
-        <section class="featured-section" id="ofertas">
+
+
+        <!-- =========================================
+             OFERTAS Y DESTACADOS
+        ========================================== -->
+
+        <section
+            class="featured-section"
+            id="ofertas"
+        >
 
             <div class="section">
 
                 <div class="section-heading">
+
                     <div>
-                        <span class="section-kicker">SELECCIÓN OLIMPO</span>
-                        <h2>DESTACADOS <span>DE LA SEMANA.</span></h2>
+
+                        <span class="section-kicker">
+                            SELECCIÓN OLIMPO
+                        </span>
+
+                        <h2>
+                            DESTACADOS <span>DE LA SEMANA.</span>
+                        </h2>
+
                     </div>
 
-                    <span class="preview-label">VISTA PREVIA</span>
+
+                    <span class="preview-label">
+                        VISTA PREVIA
+                    </span>
+
                 </div>
 
+
+
                 <div class="product-grid">
+
 
                     <article class="product-card">
 
                         <div class="product-image">
-                            <span class="product-tag">HARDWARE</span>
+
+                            <span class="product-tag">
+                                HARDWARE
+                            </span>
 
                             <img
                                 src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=700&q=85"
@@ -364,23 +1146,40 @@
                                 class="favorite-button"
                                 aria-label="Añadir a favoritos"
                                 data-message="Inicia sesión para guardar tus productos favoritos."
+                                type="button"
                             >
                                 <i data-lucide="heart"></i>
                             </button>
+
                         </div>
 
+
                         <div class="product-info">
+
                             <span>COMPONENTES / GRÁFICOS</span>
-                            <h3>Potencia gráfica de nueva generación</h3>
-                            <p>Descubre nuestra selección de componentes gráficos.</p>
+
+                            <h3>
+                                Potencia gráfica de nueva generación
+                            </h3>
+
+                            <p>
+                                Descubre nuestra selección
+                                de componentes gráficos.
+                            </p>
+
                         </div>
 
                     </article>
 
+
+
                     <article class="product-card">
 
                         <div class="product-image">
-                            <span class="product-tag">PERFORMANCE</span>
+
+                            <span class="product-tag">
+                                PERFORMANCE
+                            </span>
 
                             <img
                                 src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=700&q=85"
@@ -392,23 +1191,39 @@
                                 class="favorite-button"
                                 aria-label="Añadir a favoritos"
                                 data-message="Inicia sesión para guardar tus productos favoritos."
+                                type="button"
                             >
                                 <i data-lucide="heart"></i>
                             </button>
+
                         </div>
 
+
                         <div class="product-info">
+
                             <span>HARDWARE / PROCESADORES</span>
-                            <h3>Rendimiento para tus proyectos</h3>
-                            <p>Encuentra el procesador adecuado para ti.</p>
+
+                            <h3>
+                                Rendimiento para tus proyectos
+                            </h3>
+
+                            <p>
+                                Encuentra el procesador adecuado para ti.
+                            </p>
+
                         </div>
 
                     </article>
 
+
+
                     <article class="product-card">
 
                         <div class="product-image">
-                            <span class="product-tag">GAMING</span>
+
+                            <span class="product-tag">
+                                GAMING
+                            </span>
 
                             <img
                                 src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=700&q=85"
@@ -420,40 +1235,66 @@
                                 class="favorite-button"
                                 aria-label="Añadir a favoritos"
                                 data-message="Inicia sesión para guardar tus productos favoritos."
+                                type="button"
                             >
                                 <i data-lucide="heart"></i>
                             </button>
+
                         </div>
 
+
                         <div class="product-info">
+
                             <span>HARDWARE / SETUP</span>
-                            <h3>Tu próximo setup comienza aquí</h3>
-                            <p>Equipa tu espacio con tecnología.</p>
+
+                            <h3>
+                                Tu próximo setup comienza aquí
+                            </h3>
+
+                            <p>
+                                Equipa tu espacio con tecnología.
+                            </p>
+
                         </div>
 
                     </article>
 
+
                 </div>
+
             </div>
 
         </section>
 
-        <!-- NOVEDADES -->
-        <section class="news-section section" id="novedades">
+
+
+        <!-- =========================================
+             NOVEDADES
+        ========================================== -->
+
+        <section
+            class="news-section section"
+            id="novedades"
+        >
 
             <div class="news-copy">
 
-                <span class="section-kicker">EL UNIVERSO TECNOLÓGICO</span>
+                <span class="section-kicker">
+                    EL UNIVERSO TECNOLÓGICO
+                </span>
+
 
                 <h2>
                     LA TECNOLOGÍA<br>
                     NO <span>SE DETIENE.</span>
                 </h2>
 
+
                 <p>
                     Nuevos lanzamientos, tendencias y novedades
                     del hardware. Mantente conectado con lo que viene.
                 </p>
+
 
                 <a href="#inicio" class="secondary-button">
                     VOLVER AL INICIO
@@ -461,50 +1302,90 @@
 
             </div>
 
+
+
             <div class="news-visual">
 
                 <div class="news-decoration"></div>
 
-                <span class="news-number">OL / 001</span>
+                <span class="news-number">
+                    OL / 001
+                </span>
+
 
                 <div class="news-text">
-                    <span>TECHNOLOGY · PERFORMANCE · FUTURE</span>
+
+                    <span>
+                        TECHNOLOGY · PERFORMANCE · FUTURE
+                    </span>
+
                     <strong>
                         THE NEXT<br>
                         GENERATION<br>
                         IS HERE.
                     </strong>
+
                 </div>
 
             </div>
 
         </section>
 
+
     </main>
 
-    <!-- FOOTER -->
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
     <footer class="footer">
 
+
         <a href="#inicio" class="brand">
+
             <div class="brand-symbol">O</div>
 
             <div class="brand-text">
                 <strong>OLIMPO</strong>
                 <span>HARDWARE STORE</span>
             </div>
+
         </a>
 
-        <p>TECNOLOGÍA PARA QUIENES BUSCAN MÁS.</p>
 
-        <span>© 2026 OLIMPO. TODOS LOS DERECHOS RESERVADOS.</span>
+        <p>
+            TECNOLOGÍA PARA QUIENES BUSCAN MÁS.
+        </p>
+
+
+        <span>
+            © 2026 OLIMPO. TODOS LOS DERECHOS RESERVADOS.
+        </span>
+
 
     </footer>
 
-    <!-- NOTIFICACIONES -->
-    <div class="toast" id="toast" role="status" aria-live="polite">
+
+
+    <!-- =========================================
+         NOTIFICACIONES
+    ========================================== -->
+
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite"
+    >
+
         <i data-lucide="info"></i>
+
         <span id="toastMessage"></span>
+
     </div>
+
 
 </body>
 </html>

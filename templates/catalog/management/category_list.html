@@ -1,0 +1,159 @@
+
+{% extends "catalog/management/base_management.html" %}
+
+{% block title %}Gestión de categorías | OLIMPO{% endblock %}
+
+{% block content %}
+
+<section class="management-heading">
+
+    <div>
+        <span class="management-eyebrow">ADMINISTRACIÓN / CATÁLOGO</span>
+        <h1>Gestión de categorías</h1>
+        <p>
+            Organiza las categorías principales y sus subcategorías.
+        </p>
+    </div>
+
+    <a
+        href="{% url 'catalog:employee_category_create' %}"
+        class="management-primary-button"
+    >
+        + NUEVA CATEGORÍA
+    </a>
+
+</section>
+
+
+<section class="management-summary">
+
+    <div class="summary-card">
+        <span>Total de categorías y subcategorías</span>
+        <strong>{{ total_categories }}</strong>
+    </div>
+
+</section>
+
+
+<section class="management-panel">
+
+    <div class="management-panel-heading">
+        <div>
+            <h2>Estructura del catálogo</h2>
+            <p>
+                Las categorías principales pueden contener subcategorías.
+            </p>
+        </div>
+    </div>
+
+
+    {% if categories %}
+
+        <div class="management-table-wrapper">
+
+            <table class="management-table">
+
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Categoría principal</th>
+                        <th>Productos</th>
+                        <th>Subcategorías</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for category in categories %}
+
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    {% if category.parent %}
+                                        ↳ {{ category.name }}
+                                    {% else %}
+                                        {{ category.name }}
+                                    {% endif %}
+                                </strong>
+                            </td>
+
+                            <td>
+                                {% if category.parent %}
+                                    {{ category.parent.name }}
+                                {% else %}
+                                    <span class="management-status published">
+                                        Categoría principal
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>{{ category.product_count }}</td>
+
+                            <td>{{ category.subcategory_count }}</td>
+
+                            <td>
+                                {% if category.is_active %}
+                                    <span class="management-status published">
+                                        Activa
+                                    </span>
+                                {% else %}
+                                    <span class="management-status draft">
+                                        Inactiva
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <div class="management-actions">
+
+                                    <a
+                                        href="{% url 'catalog:employee_category_update' category.pk %}"
+                                        class="action-edit"
+                                    >
+                                        Editar
+                                    </a>
+
+                                    <a
+                                        href="{% url 'catalog:employee_category_delete' category.pk %}"
+                                        class="action-delete"
+                                    >
+                                        Eliminar
+                                    </a>
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <div class="management-empty">
+
+            <h3>No hay categorías registradas</h3>
+
+            <p>
+                Comienza creando la primera categoría de OLIMPO.
+            </p>
+
+            <a href="{% url 'catalog:employee_category_create' %}">
+                Crear categoría
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

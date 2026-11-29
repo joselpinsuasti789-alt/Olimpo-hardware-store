@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestión de pedidos | OLIMPO</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#0b0d16;color:#f4f5fb}
+a{text-decoration:none;color:inherit}
+header{padding:20px 6%;background:#111421;border-bottom:1px solid #252b40;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px}
+.logo span{color:#9274ff}
+header a:last-child{color:#b8a6ff;font-size:13px}
+main{width:90%;max-width:1250px;margin:40px auto}
+.kicker{font-size:11px;letter-spacing:3px;color:#a58aff;font-weight:bold}
+h1{font-size:32px;margin:12px 0}
+.muted{color:#a5a9ba;font-size:14px}
+.messages{margin:20px 0}
+.message{padding:13px;background:#20263b;border-radius:7px;margin-bottom:8px;color:#d6ccff}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
+input,select{padding:13px;background:#141929;border:1px solid #30364d;border-radius:8px;color:white;min-width:180px}
+button{padding:13px 20px;background:#7957ed;border:0;border-radius:8px;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#9274ff}
+.table-wrap{overflow-x:auto;background:#141929;border:1px solid #252b40;border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:750px}
+th,td{text-align:left;padding:18px 15px;border-bottom:1px solid #252b40;font-size:13px}
+th{color:#a58aff;background:#191e30;text-transform:uppercase;font-size:11px;letter-spacing:1px}
+td{color:#d3d5df}
+tr:last-child td{border-bottom:0}
+.status{display:inline-block;padding:7px 10px;border-radius:20px;background:#28213f;color:#c8b7ff;font-size:11px}
+.detail{display:inline-block;padding:9px 13px;background:#7957ed;border-radius:6px;font-size:11px;font-weight:bold}
+.empty{text-align:center;padding:50px;color:#a5a9ba}
+.counter{margin:20px 0;color:#b8a6ff;font-size:13px}
+@media(max-width:650px){header{gap:15px;flex-wrap:wrap}h1{font-size:26px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="/" class="logo">OLIMPO<span>.</span></a>
+<a href="{% url 'accounts:employee_dashboard' %}">← Portal de empleados</a>
+</header>
+
+<main>
+
+<span class="kicker">ADMINISTRACIÓN · COMPRAS</span>
+<h1>Gestión de pedidos</h1>
+<p class="muted">Consulta y administra las compras realizadas por nuestros clientes.</p>
+
+<div class="messages">
+{% for message in messages %}
+<div class="message">{{ message }}</div>
+{% endfor %}
+</div>
+
+<form method="GET" class="toolbar">
+
+<input
+    type="search"
+    name="q"
+    placeholder="Buscar pedido o cliente..."
+    value="{{ search_query }}"
+>
+
+<select name="estado">
+<option value="">Todos los estados</option>
+
+{% for value, label in status_choices %}
+<option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>
+{{ label }}
+</option>
+{% endfor %}
+
+</select>
+
+<button type="submit">FILTRAR</button>
+
+<a href="{% url 'orders:employee_order_list' %}" class="detail">
+LIMPIAR
+</a>
+
+</form>
+
+<p class="counter">Pedidos encontrados: {{ total_orders }}</p>
+
+<div class="table-wrap">
+
+<table>
+<thead>
+<tr>
+<th>Número</th>
+<th>Cliente</th>
+<th>Fecha</th>
+<th>Estado</th>
+<th>Total</th>
+<th>Acción</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for order in orders %}
+<tr>
+
+<td><strong>{{ order.order_number }}</strong></td>
+
+<td>
+{{ order.shipping_name }}
+<br>
+<span class="muted">@{{ order.customer.username }}</span>
+</td>
+
+<td>{{ order.created_at|date:"d/m/Y H:i" }}</td>
+
+<td><span class="status">{{ order.get_status_display }}</span></td>
+
+<td>${{ order.total|floatformat:0 }} COP</td>
+
+<td>
+<a class="detail" href="{% url 'orders:employee_order_detail' order.pk %}">
+VER PEDIDO
+</a>
+</td>
+
+</tr>
+
+{% empty %}
+<tr>
+<td colspan="6" class="empty">
+No se encontraron pedidos registrados.
+</td>
+</tr>
+{% endfor %}
+
+</tbody>
+</table>
+
+</div>
+
+</main>
+</body>
+</html>

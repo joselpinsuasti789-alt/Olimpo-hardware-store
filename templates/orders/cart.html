@@ -1,0 +1,124 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi carrito | OLIMPO</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#0b0d16;color:#f4f5fb}
+a{color:inherit;text-decoration:none}
+header{padding:20px 6%;background:#111421;border-bottom:1px solid #252b40;display:flex;justify-content:space-between;gap:15px;align-items:center}
+.logo{font-size:26px;font-weight:900;letter-spacing:3px}.logo span{color:#9274ff}
+header nav{display:flex;gap:20px;color:#c2c5d5;font-size:14px}
+main{width:90%;max-width:1100px;margin:40px auto}
+h1{font-size:32px;margin-bottom:10px}
+.muted{color:#a5a9ba}
+.messages{margin:20px 0}
+.message{padding:12px;margin-bottom:8px;border-radius:7px;background:#20263b;color:#d9d1ff}
+.cart-list{display:grid;gap:15px;margin-top:28px}
+.item{display:grid;grid-template-columns:120px 1fr auto;gap:20px;align-items:center;background:#141929;border:1px solid #252b40;border-radius:12px;padding:18px}
+.item img{width:120px;height:100px;object-fit:contain;background:#1b2031;border-radius:8px}
+.item h3{margin-bottom:8px}
+.price{color:#b8a6ff;font-weight:bold;margin:9px 0}
+input{width:75px;padding:9px;border-radius:6px;border:1px solid #30364d;background:#0b0d16;color:white}
+button,.button{border:0;border-radius:7px;padding:11px 16px;background:#7957ed;color:white;font-weight:bold;cursor:pointer;display:inline-block}
+button:hover,.button:hover{background:#9274ff}
+.remove{background:#512b43}
+.summary{margin:25px 0 0 auto;max-width:380px;padding:22px;background:#141929;border:1px solid #252b40;border-radius:12px}
+.summary h2{margin-bottom:15px}
+.total{display:flex;justify-content:space-between;font-size:20px;margin:15px 0}
+.summary .button{display:block;text-align:center;margin-top:15px}
+.empty{text-align:center;padding:55px 20px;background:#141929;border-radius:12px;margin-top:30px}
+.empty p{margin:12px 0 22px}
+@media(max-width:650px){header{flex-direction:column}.item{grid-template-columns:1fr;text-align:center}.item img{margin:auto}.summary{max-width:none}}
+</style>
+</head>
+<body>
+<header>
+<a href="/" class="logo">OLIMPO<span>.</span></a>
+<nav>
+<a href="{% url 'catalog:product_list' %}">Seguir comprando</a>
+<a href="{% url 'accounts:customer_dashboard' %}">Mi cuenta</a>
+<a href="{% url 'accounts:logout' %}">Cerrar sesión</a>
+</nav>
+</header>
+
+<main>
+<h1>Mi carrito</h1>
+<p class="muted">Revisa tus productos antes de finalizar la compra.</p>
+
+<div class="messages">
+{% for message in messages %}
+<div class="message">{{ message }}</div>
+{% endfor %}
+</div>
+
+{% if cart_items %}
+<div class="cart-list">
+{% for item in cart_items %}
+<article class="item">
+<div>
+{% if item.product.image %}
+<img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+{% else %}
+<div style="width:120px;height:100px;background:#1b2031;border-radius:8px;display:grid;place-items:center">Sin imagen</div>
+{% endif %}
+</div>
+<div>
+<h3>{{ item.product.name }}</h3>
+<p class="muted">{{ item.product.brand }} · {{ item.product.category.name }}</p>
+<p class="price">${{ item.unit_price|floatformat:0 }} COP</p>
+{% if item.available %}
+<p class="muted">Disponible: {{ item.product.stock }} unidades</p>
+{% else %}
+<p style="color:#ff8585">Inventario insuficiente. Disponibles: {{ item.product.stock }}</p>
+{% endif %}
+<form method="POST" action="{% url 'orders:update_cart' %}" style="margin-top:12px">
+{% csrf_token %}
+<input type="hidden" name="product_id" value="{{ item.product.id }}">
+<label for="quantity-{{ item.product.id }}">Cantidad</label>
+<input id="quantity-{{ item.product.id }}" type="number" name="quantity" min="1" max="{{ item.product.stock }}" value="{{ item.quantity }}">
+<button type="submit">Actualizar</button>
+</form>
+</div>
+<div>
+<strong>${{ item.line_total|floatformat:0 }} COP</strong>
+<form method="POST" action="{% url 'orders:remove_from_cart' item.product.id %}" style="margin-top:15px">
+{% csrf_token %}
+<button class="remove" type="submit">Eliminar</button>
+</form>
+</div>
+</article>
+{% endfor %}
+</div>
+
+<div class="summary">
+<h2>Resumen de compra</h2>
+<div class="total">
+<span>Subtotal</span>
+<strong>${{ subtotal|floatformat:0 }}</strong>
+</div>
+<p class="muted">Envío: $0 COP (simulación académica)</p>
+<div class="total">
+<span>Total</span>
+<strong>${{ subtotal|floatformat:0 }} COP</strong>
+</div>
+{% if can_checkout %}
+<a class="button" href="{% url 'orders:checkout' %}">FINALIZAR COMPRA</a>
+{% else %}
+<p style="color:#ff8585;margin-top:12px">Actualiza las cantidades para continuar.</p>
+{% endif %}
+</div>
+{% else %}
+<div class="empty">
+<h2>Tu carrito está vacío</h2>
+<p class="muted">Todavía no has agregado productos a tu compra.</p>
+<a class="button" href="{% url 'catalog:product_list' %}">EXPLORAR CATÁLOGO</a>
+</div>
+{% endif %}
+</main>
+</body>
+</html>

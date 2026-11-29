@@ -1,0 +1,96 @@
+
+{% extends "catalog/management/base_management.html" %}
+
+{% block title %}Eliminar categoría | OLIMPO{% endblock %}
+
+{% block content %}
+
+<section class="management-heading">
+
+    <div>
+        <span class="management-eyebrow">ADMINISTRACIÓN / CATÁLOGO</span>
+        <h1>Eliminar categoría</h1>
+        <p>
+            Comprueba las relaciones antes de eliminar el registro.
+        </p>
+    </div>
+
+</section>
+
+
+<section class="delete-confirmation-panel">
+
+    <div class="delete-warning-icon">
+        !
+    </div>
+
+    <h2>¿Eliminar esta categoría?</h2>
+
+
+    <div class="delete-product-information">
+
+        <span>CATEGORÍA SELECCIONADA</span>
+
+        <strong>{{ category.name }}</strong>
+
+        {% if category.parent %}
+            <small>
+                Categoría principal: {{ category.parent.name }}
+            </small>
+        {% endif %}
+
+        <small>
+            Productos asociados: {{ product_count }}
+        </small>
+
+        <small>
+            Subcategorías asociadas: {{ subcategory_count }}
+        </small>
+
+    </div>
+
+
+    {% if product_count or subcategory_count %}
+
+        <p class="category-delete-warning">
+            No se puede eliminar esta categoría porque todavía tiene
+            productos o subcategorías asociados. Primero debes
+            reasignarlos o eliminarlos desde sus respectivos módulos.
+        </p>
+
+        <a
+            href="{% url 'catalog:employee_category_list' %}"
+            class="management-secondary-button"
+        >
+            VOLVER A CATEGORÍAS
+        </a>
+
+    {% else %}
+
+        <p>
+            Esta categoría no tiene productos ni subcategorías asociados.
+            Puedes confirmar su eliminación.
+        </p>
+
+        <form method="post" class="delete-confirmation-actions">
+
+            {% csrf_token %}
+
+            <a
+                href="{% url 'catalog:employee_category_list' %}"
+                class="management-cancel-button"
+            >
+                CANCELAR
+            </a>
+
+            <button type="submit" class="management-danger-button">
+                SÍ, ELIMINAR CATEGORÍA
+            </button>
+
+        </form>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

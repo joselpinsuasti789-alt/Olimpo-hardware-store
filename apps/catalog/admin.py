@@ -10,18 +10,39 @@ class CategoryAdmin(admin.ModelAdmin):
 
     list_display = (
         "name",
+        "parent",
         "slug",
         "is_active",
         "created_at",
     )
 
-    list_filter = ("is_active",)
+    list_filter = (
+        "is_active",
+        "parent",
+    )
 
-    search_fields = ("name", "description")
+    search_fields = (
+        "name",
+        "description",
+        "parent__name",
+    )
 
     prepopulated_fields = {
         "slug": ("name",),
     }
+
+    fieldsets = (
+        ("Información de categoría", {
+            "fields": (
+                "name",
+                "slug",
+                "parent",
+                "description",
+                "image",
+                "is_active",
+            )
+        }),
+    )
 
 
 class ProductImageInline(admin.TabularInline):
